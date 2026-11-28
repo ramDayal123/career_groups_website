@@ -1,0 +1,361 @@
+  <!-- Blog Hero -->
+  <header class="blog-hero">
+  <div class="container">
+    <div class="row align-items-center g-4">
+
+      <div class="col-lg-7">
+        <span class="section-badge">
+          <i class="bi bi-patch-check-fill"></i>
+          VERIFY • DOWNLOAD • ACHIEVE
+        </span>
+
+        <h1>
+          Student Services<br>
+          <span>Certificate Management</span>
+        </h1>
+
+        <p>
+          Easily search student certificates, check certificate details,
+          and review verification records for Career Groups of Computer Education.
+        </p>
+
+        <div class="d-flex flex-wrap gap-3">
+          <a href="#certificate-list" class="btn btn-primary btn-lg">
+            View Certificates
+            <i class="bi bi-arrow-right ms-2"></i>
+          </a>
+
+          <a href="#certificate-search" class="btn btn-outline-primary btn-lg">
+            <i class="bi bi-search me-2"></i>
+            Search Certificate
+          </a>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="blog-hero-card">
+          <div class="hero-icon">
+            <i class="bi bi-award-fill"></i>
+          </div>
+
+          <span class="hero-card-label">
+            CAREER GROUPS OF COMPUTER EDUCATION
+          </span>
+
+          <h3>Your Skills. Your Achievement.</h3>
+
+          <p>
+            Keep your learning achievements organized and access
+            certificate information with ease.
+          </p>
+
+          <div class="hero-skills">
+            <span>
+              <i class="bi bi-check-circle-fill"></i>
+              ADCA Certificates
+            </span>
+            <span>
+              <i class="bi bi-check-circle-fill"></i>
+              DCA Certificates
+            </span>
+            <span>
+              <i class="bi bi-check-circle-fill"></i>
+              Tally Certificates
+            </span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</header>
+    
+
+<!-- PAGE BANNER -->
+
+
+<main class="container main-content">
+
+  <!-- STATISTICS -->
+  <div class="row g-3 mb-4">
+    <div class="col-12 col-sm-6 col-lg-4">
+      <div class="stat-card">
+        <div class="stat-icon"><i class="bi bi-award"></i></div>
+        <div>
+          <div class="stat-number">{{ totalCount }}</div>
+          <div class="stat-label">Total Certificates</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-lg-4">
+      <div class="stat-card">
+        <div class="stat-icon"><i class="bi bi-patch-check"></i></div>
+        <div>
+          <div class="stat-number">{{ verifiedCount }}</div>
+          <div class="stat-label">Verified Records</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-4">
+      <div class="stat-card">
+        <div class="stat-icon"><i class="bi bi-search"></i></div>
+        <div>
+          <div class="stat-number">{{ filteredCertificates.length }}</div>
+          <div class="stat-label">Search Results</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEARCH AND FILTERS -->
+  <section class="content-card mb-4">
+    <h2 class="section-title">Find a Certificate</h2>
+    <p class="section-description">
+      Search by student name or certificate ID.
+    </p>
+
+    <div class="row g-3 align-items-end">
+      <div class="col-12 col-lg-5">
+        <label for="searchInput" class="form-label">
+          Student Name or Certificate ID
+        </label>
+        <input
+          type="search"
+          id="searchInput"
+          class="form-control"
+          placeholder="Search certificates..."
+          [(ngModel)]="searchText"
+          (ngModelChange)="onFilterChange()">
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-3">
+        <label for="courseFilter" class="form-label">Course</label>
+        <select
+          id="courseFilter"
+          class="form-select"
+          [(ngModel)]="selectedCourse"
+          (ngModelChange)="onFilterChange()">
+          <option value="">All Courses</option>
+          <option value="ADCA">ADCA</option>
+          <option value="DCA">DCA</option>
+          <option value="Tally">Tally</option>
+        </select>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-2">
+        <label for="statusFilter" class="form-label">Status</label>
+        <select
+          id="statusFilter"
+          class="form-select"
+          [(ngModel)]="selectedStatus"
+          (ngModelChange)="onFilterChange()">
+          <option value="">All Statuses</option>
+          <option value="Verified">Verified</option>
+          <option value="Pending">Pending</option>
+        </select>
+      </div>
+
+      <div class="col-12 col-lg-2 d-grid">
+        <button
+          type="button"
+          class="btn btn-outline-secondary btn-reset"
+          (click)="resetFilters()">
+          <i class="bi bi-arrow-counterclockwise"></i> Reset
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATE TABLE -->
+  <section class="content-card">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+      <div>
+        <h2 class="section-title mb-1">Student Certificates</h2>
+        <p class="section-description mb-0">
+          View student records and available actions.
+        </p>
+      </div>
+
+      <div class="d-flex align-items-center gap-2">
+        <label for="pageSize" class="form-label mb-0">Show</label>
+        <select
+          id="pageSize"
+          class="form-select form-select-sm"
+          style="width: auto"
+          [(ngModel)]="pageSize"
+          (ngModelChange)="onPageSizeChange()">
+          <option [ngValue]="5">5</option>
+          <option [ngValue]="10">10</option>
+          <option [ngValue]="20">20</option>
+          <option [ngValue]="50">50</option>
+        </select>
+        <span class="text-secondary small">per page</span>
+      </div>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead>
+          <tr>
+            <th>Student</th>
+            <th>Certificate ID</th>
+            <th>Course</th>
+            <th>Issue Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let certificate of paginatedCertificates">
+            <td>
+              <div class="d-flex align-items-center gap-3">
+                <img
+                  [src]="certificate.image"
+                  [alt]="certificate.studentName"
+                  width="48"
+                  height="48"
+                  class="rounded-circle"
+                  style="object-fit: cover"
+                  (error)="onImageError($event)">
+
+                <div>
+                  <div class="fw-semibold">
+                    {{ certificate.studentName }}
+                  </div>
+                  <div class="small text-secondary">
+                    {{ certificate.email }}
+                  </div>
+                </div>
+              </div>
+            </td>
+
+            <td>
+              <span class="fw-semibold">{{ certificate.id }}</span>
+            </td>
+
+            <td>{{ certificate.course }}</td>
+
+            <td>{{ certificate.issueDate | date:'dd MMM yyyy' }}</td>
+
+            <td>
+              <span
+                class="badge"
+                [ngClass]="certificate.status === 'Verified'
+                  ? 'text-bg-success'
+                  : 'text-bg-warning'">
+                <i
+                  class="bi"
+                  [ngClass]="certificate.status === 'Verified'
+                    ? 'bi-patch-check-fill'
+                    : 'bi-clock'">
+                </i>
+                {{ certificate.status }}
+              </span>
+            </td>
+
+            <td>
+              <div class="d-flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  class="btn btn-sm btn-outline-primary"
+                  (click)="downloadCertificate(certificate)">
+                  <i class="bi bi-download"></i> Download
+                </button>
+
+                <button
+                  *ngIf="certificate.status !== 'Verified'"
+                  type="button"
+                  class="btn btn-sm btn-success"
+                  (click)="verifyCertificate(certificate)">
+                  <i class="bi bi-patch-check"></i> Verify
+                </button>
+
+                <span
+                  *ngIf="certificate.status === 'Verified'"
+                  class="text-success small align-self-center">
+                  <i class="bi bi-check-circle-fill"></i> Verified
+                </span>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- EMPTY STATE -->
+    <div
+      *ngIf="filteredCertificates.length === 0"
+      class="empty-state text-center py-5">
+      <i class="bi bi-search fs-2"></i>
+      <h3 class="h6 mt-3">No certificates found</h3>
+      <p class="text-secondary">
+        Try another name, ID, course, or status.
+      </p>
+      <button
+        type="button"
+        class="btn btn-outline-primary btn-sm"
+        (click)="resetFilters()">
+        Clear filters
+      </button>
+    </div>
+
+    <!-- PAGINATION -->
+    <div
+      *ngIf="filteredCertificates.length > 0"
+      class="d-flex flex-wrap justify-content-between align-items-center gap-3 mt-3">
+
+      <p class="text-secondary small mb-0">
+        Showing {{ startRecord }}–{{ endRecord }}
+        of {{ filteredCertificates.length }} records
+      </p>
+
+      <nav aria-label="Certificate pagination">
+        <ul class="pagination pagination-sm mb-0">
+          <li class="page-item" [class.disabled]="currentPage === 1">
+            <button
+              type="button"
+              class="page-link"
+              [disabled]="currentPage === 1"
+              (click)="goToPage(currentPage - 1)">
+              Previous
+            </button>
+          </li>
+
+          <li
+            class="page-item"
+            *ngFor="let page of pageNumbers"
+            [class.active]="page === currentPage">
+            <button
+              type="button"
+              class="page-link"
+              [attr.aria-current]="page === currentPage ? 'page' : null"
+              (click)="goToPage(page)">
+              {{ page }}
+            </button>
+          </li>
+
+          <li
+            class="page-item"
+            [class.disabled]="currentPage === totalPages">
+            <button
+              type="button"
+              class="page-link"
+              [disabled]="currentPage === totalPages"
+              (click)="goToPage(currentPage + 1)">
+              Next
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <p class="text-secondary small mt-3">
+    Note: These are demo records. Verification is stored only in the
+    current browser session's page state. The download creates a sample
+    HTML certificate, not an official PDF.
+  </p>
+</main>

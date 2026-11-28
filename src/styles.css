@@ -1,1 +1,553 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --primary: #3157e8;
+  --primary-dark: #2343c4;
+  --ink: #17213b;
+  --muted: #68738a;
+  --line: #e7eaf2;
+  --soft: #f6f8fc;
+  --green: #22a477;
+  --radius: 22px;
+  --shadow: 0 18px 55px rgba(26, 42, 85, 0.09);
+  --course-primary: #6558e8;
+  --course-dark: #17213c;
+  --course-muted: #6d7485;
+  --course-light: #f6f7fc;
+  --course-border: #e9eaf2;
+  --blog-primary: #6558e8;
+  --blog-primary-dark: #5043cf;
+  --blog-heading: #17213c;
+  --blog-text: #667085;
+  --blog-border: #e9eaf2;
+  --blog-light: #f7f8ff;
+  --blog-white: #ffffff;
+  --blog-radius: 18px;
+  --blog-shadow: 0 12px 35px rgba(23, 33, 60, 0.07);
+  --contact-primary: #6558e8;
+  --contact-primary-dark: #5043cf;
+  --contact-heading: #17213c;
+  --contact-text: #667085;
+  --contact-border: #e8eaf2;
+  --contact-light: #f7f8ff;
+  --contact-white: #ffffff;
+  --contact-radius: 18px;
+  --contact-shadow: 0 12px 35px rgba(23, 33, 60, 0.07);
+  --font-family: "DM Sans", Arial, sans-serif;
+  --font-size-base: 18px;
+  --font-size-sm: 14px;
+  --font-size-xs: 12px;
+  --font-size-lg: 20px;
+  --font-size-xl: 28px;
+  --font-size-display: clamp(2.25rem, 5vw, 3.75rem);
+}
+
+/* CAREER INSTITUTE — SHARED, RESPONSIVE CSS */
+* , *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body {
+  margin: 0;
+  color: var(--ink, #17213b);
+  background: #fff;
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  line-height: 1.7;
+  overflow-x: clip;
+}
+h1, h2, h3, h4, h5, h6, .navbar-brand {
+  color: var(--ink, #17213b);
+  font-family: var(--font-family);
+  font-weight: 700;
+  line-height: 1.25;
+}
+h1 { font-size: clamp(2.25rem, 5vw, 3.75rem); }
+h2 { font-size: clamp(1.8rem, 4vw, 2.75rem); }
+h3 { font-size: clamp(1.4rem, 3vw, 2rem); }
+h4 { font-size: 1.25rem; }
+h5 { font-size: 1.1rem; }
+p, li, label, input, select, textarea { font-family: var(--font-family); }
+p { line-height: 1.75; }
+a { text-decoration: none; }
+img, svg, video { max-width: 100%; }
+button, input, select, textarea { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid rgba(49, 87, 232, .35); outline-offset: 3px; }
+@media (max-width: 767.98px) {
+  body { font-size: 18px; }
+  h1 { font-size: clamp(2rem, 8vw, 2.8rem); }
+  h2 { font-size: clamp(1.6rem, 6vw, 2.2rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+
+.btn-primary-custom {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 49px;
+  padding: 12px 20px;
+  color: #ffffff;
+  background: #6558e8;
+  border: 1px solid #6558e8;
+  border-radius: 10px;
+  font-weight: 700;
+  transition: background 0.2s ease;
+}
+
+
+
+.btn-outline-custom {
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 16px;
+    color: #6558e8;
+    border: 1px solid #6558e8;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.btn-primary-custom, .btn-outline-custom, .btn-light-custom {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 13px 20px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 800;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s 
+
+}
+
+
+
+
+
+.back-to-top {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  border: 0;
+  border-radius: 13px;
+  color: #fff;
+  background: var(--primary);
+  box-shadow: 0 8px 22px rgba(49, 87, 232, 0.28);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.25s;
+}
+.back-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+
+
+/* =========================================
+   MOBILE RESPONSIVE FONT SIZES ONLY
+   ========================================= */
+
+@media (max-width: 767.98px) {
+
+  /* Base text */
+  body {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* Headings */
+  h1 {
+    font-size: 30px;
+    line-height: 1.25;
+  }
+
+  h2 {
+    font-size: 25px;
+    line-height: 1.3;
+  }
+
+  h3 {
+    font-size: 21px;
+    line-height: 1.35;
+  }
+
+  h4 {
+    font-size: 18px;
+  }
+
+  h5 {
+    font-size: 16px;
+  }
+
+  h6 {
+    font-size: 14px;
+  }
+
+  /* Paragraphs and text */
+  p,
+  li,
+  label {
+    font-size: 14px;
+  }
+
+  small,
+  .text-small {
+    font-size: 12px;
+  }
+
+  /* Form fields */
+  input,
+  select,
+  textarea {
+    font-size: 14px;
+  }
+
+  /* Buttons */
+  .btn-primary-custom,
+  .btn-outline-custom,
+  .btn-light-custom {
+    font-size: 12px;
+  }
+
+  /* Navigation */
+  .navbar-brand {
+    font-size: 18px;
+  }
+
+  .nav-link {
+    font-size: 14px;
+  }
+
+  /* Shared section text */
+  .section-title {
+    font-size: 25px;
+  }
+
+  .section-subtitle {
+    font-size: 14px;
+  }
+
+  /* Hero section */
+  .hero-title {
+    font-size: 32px;
+  }
+
+  .hero-description {
+    font-size: 14px;
+  }
+
+  /* Course section */
+  .course-title {
+    font-size: 18px;
+  }
+
+  .course-description {
+    font-size: 13px;
+  }
+
+  /* Blog section */
+  .blog-title {
+    font-size: 19px;
+  }
+
+  .blog-description {
+    font-size: 13px;
+  }
+
+  /* Contact section */
+  .contact-title {
+    font-size: 22px;
+  }
+
+  .contact-description {
+    font-size: 14px;
+  }
+}
+
+/* Extra small mobile devices */
+@media (max-width: 480px) {
+
+  body {
+    font-size: 14px;
+  }
+
+  h1 {
+    font-size: 27px;
+  }
+
+  h2 {
+    font-size: 23px;
+  }
+
+  h3 {
+    font-size: 19px;
+  }
+
+  .hero-title {
+    font-size: 28px;
+  }
+
+  .section-title {
+    font-size: 23px;
+  }
+
+  .btn-primary-custom,
+  .btn-outline-custom,
+  .btn-light-custom {
+    font-size: 12px;
+  }
+}
+
+/* =========================================================
+   CGCE COMMON RESPONSIVE LAYER
+   Global mobile/tablet fixes. Keep this section at the END
+   of src/styles.css so it overrides earlier global rules.
+========================================================= */
+
+/* Consistent font loading and fluid typography */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --cgce-page-gutter: clamp(16px, 4vw, 48px);
+  --cgce-body-size: clamp(14px, 1.05vw, 16px);
+  --cgce-small-size: 12px;
+}
+
+html {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body, app-root {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+body {
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: var(--cgce-body-size);
+  overflow-wrap: break-word;
+}
+
+img, video, iframe, canvas, svg {
+  max-width: 100%;
+}
+
+.container, .container-fluid {
+  min-width: 0;
+}
+
+.row > * {
+  min-width: 0;
+}
+
+input, select, textarea, button {
+  max-width: 100%;
+}
+
+/* Fluid, consistent headings without oversized mobile text */
+h1 { font-size: clamp(1.8rem, 4.6vw, 3.75rem); }
+h2 { font-size: clamp(1.45rem, 3.4vw, 2.75rem); }
+h3 { font-size: clamp(1.2rem, 2.5vw, 2rem); }
+h4 { font-size: clamp(1.05rem, 1.8vw, 1.35rem); }
+p, li, label { font-size: inherit; }
+
+/* Common section spacing */
+section, .section, .page-section {
+  scroll-margin-top: 88px;
+}
+
+@media (max-width: 991.98px) {
+  :root { --cgce-page-gutter: 24px; }
+
+  .container {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* Prevent common two-column sections from squeezing */
+  .row.g-5 {
+    --bs-gutter-x: 1.5rem;
+    --bs-gutter-y: 1.5rem;
+  }
+
+  .hero-section, .page-header, .section,
+  .about-section, .courses-section, .blog-section,
+  .contact-section {
+    overflow: clip;
+  }
+
+  .hero-actions {
+    flex-wrap: wrap;
+  }
+
+  .hero-actions > a,
+  .hero-actions > button {
+    max-width: 100%;
+  }
+}
+
+/* Mobile */
+@media (max-width: 767.98px) {
+  :root {
+    --cgce-page-gutter: 18px;
+    --cgce-body-size: 15px;
+  }
+
+  body {
+    line-height: 1.6;
+  }
+
+  .container,
+  .container-fluid {
+    padding-left: var(--cgce-page-gutter);
+    padding-right: var(--cgce-page-gutter);
+  }
+
+  h1 { font-size: clamp(27px, 7.5vw, 34px); line-height: 1.2; }
+  h2 { font-size: clamp(23px, 6vw, 28px); line-height: 1.25; }
+  h3 { font-size: clamp(19px, 5vw, 23px); line-height: 1.3; }
+  h4 { font-size: 17px; line-height: 1.35; }
+  h5 { font-size: 15px; line-height: 1.4; }
+  h6 { font-size: 14px; line-height: 1.4; }
+
+  p, li, label {
+    font-size: 15px !important;
+    line-height: 1.65;
+  }
+
+  small, .small, .text-small {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .section-title,
+  .page-title {
+    font-size: clamp(23px, 6vw, 28px);
+    line-height: 1.25;
+  }
+
+  .section-subtitle,
+  .page-description {
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .btn-primary-custom,
+  .btn-outline-custom,
+  .btn-light-custom,
+  .nav-cta {
+    min-height: 44px;
+    padding: 10px 14px;
+    font-size: 13px;
+    line-height: 1.35;
+    white-space: normal;
+    text-align: center;
+  }
+
+  /* Cards and grids should fit the viewport */
+  .card, .course-card, .blog-card, .feature-card {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .row {
+    --bs-gutter-x: 1.25rem;
+  }
+
+  /* Forms */
+  input, select, textarea {
+    width: 100%;
+    min-width: 0;
+    font-size: 16px; /* prevents iOS zoom on focus */
+  }
+
+  /* Tables: allow horizontal scroll instead of page overflow */
+  .table-responsive,
+  .table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    min-width: 600px;
+  }
+
+  /* Hero content */
+  .hero-description,
+  .hero-caption p {
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .hero-actions {
+    gap: 10px !important;
+  }
+
+  .hero-actions > a {
+    flex: 1 1 150px;
+  }
+
+  /* Floating hero decorations can cause horizontal overflow */
+  .floating-card {
+    max-width: calc(100% - 20px);
+  }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+  :root { --cgce-page-gutter: 15px; }
+
+  .container,
+  .container-fluid {
+    padding-left: var(--cgce-page-gutter);
+    padding-right: var(--cgce-page-gutter);
+  }
+
+  h1 { font-size: 27px; }
+  h2 { font-size: 23px; }
+  h3 { font-size: 19px; }
+
+  .btn-primary-custom,
+  .btn-outline-custom,
+  .btn-light-custom,
+  .nav-cta {
+    font-size: 12px;
+    padding: 10px 12px;
+  }
+
+  .hero-actions > a {
+    flex-basis: 100%;
+    width: 100%;
+  }
+}
+
+/* Accessibility: don't force animation on reduced-motion devices */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

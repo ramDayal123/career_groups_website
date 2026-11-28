@@ -1,0 +1,322 @@
+  <!-- Blog Hero -->
+  <header class="blog-hero">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <span class="section-badge">
+            <i class="bi bi-journal-richtext"></i>
+            LEARN • GROW • SUCCEED
+          </span>
+
+          <h1>
+            Learn New Skills.<br>
+            <span>Build Your Career.</span>
+          </h1>
+
+          <p>
+            Discover computer tips, course guides, practical tutorials
+            and career advice to help you succeed in the digital world.
+          </p>
+
+          <a href="#latest-articles" class="btn btn-primary btn-lg">
+            Explore Articles
+            <i class="bi bi-arrow-down ms-2"></i>
+          </a>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="blog-hero-card">
+            <div class="hero-icon">
+              <i class="bi bi-laptop"></i>
+            </div>
+            <span class="hero-card-label">YOUR LEARNING JOURNEY</span>
+            <h3>Skills for a Digital Future</h3>
+            <p>Computer knowledge today. Better opportunities tomorrow.</p>
+
+            <div class="hero-skills">
+              <span><i class="bi bi-check-circle-fill"></i> Tally & Accounting</span>
+              <span><i class="bi bi-check-circle-fill"></i> ADCA & DCA</span>
+              <span><i class="bi bi-check-circle-fill"></i> Web Development</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Blog Stats -->
+  <section class="blog-stats">
+    <div class="container">
+      <div class="row g-3">
+        <div class="col-6 col-lg-3">
+          <div class="stat-item">
+            <i class="bi bi-journal-text"></i>
+            <div>
+              <h4>08+</h4>
+              <p>Learning Guides</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <div class="stat-item">
+            <i class="bi bi-pc-display-horizontal"></i>
+            <div>
+              <h4>Computer</h4>
+              <p>Course Tutorials</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <div class="stat-item">
+            <i class="bi bi-lightbulb"></i>
+            <div>
+              <h4>Practical</h4>
+              <p>Learning Tips</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <div class="stat-item">
+            <i class="bi bi-briefcase"></i>
+            <div>
+              <h4>Career</h4>
+              <p>Guidance</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog Articles -->
+ 
+<section class="blog-section" id="latest-articles">
+  <div class="container">
+
+    <!-- Heading -->
+    <div class="section-heading">
+      <span class="section-kicker">OUR KNOWLEDGE HUB</span>
+      <h2>Latest Learning Articles</h2>
+      <p>Simple guides to help you learn computer skills step by step.</p>
+    </div>
+
+    <!-- Search toolbar -->
+    <div class="blog-toolbar">
+      <div class="blog-search">
+        <i class="bi bi-search"></i>
+
+        <input
+          type="search"
+          [(ngModel)]="searchText"
+          placeholder="Search Tally, ADCA, Excel..."
+          aria-label="Search blog articles">
+      </div>
+
+      <span class="article-count">
+        {{ articleCount }} articles
+      </span>
+    </div>
+
+    <!-- Category filters -->
+    <div class="blog-categories" aria-label="Filter blog articles">
+      <button
+        *ngFor="let category of categories"
+        type="button"
+        class="category-btn"
+        [class.active]="activeCategory === category.value"
+        [attr.aria-pressed]="activeCategory === category.value"
+        (click)="selectCategory(category.value)">
+
+        {{ category.label }}
+      </button>
+    </div>
+
+    <!-- Featured article -->
+    <article
+      class="featured-article"
+      *ngIf="featuredArticle as article">
+
+      <div class="featured-visual">
+        <div class="featured-icon">
+          <i class="bi" [ngClass]="article.icon"></i>
+        </div>
+
+        <span class="featured-label">FEATURED GUIDE</span>
+        <span class="featured-decoration">{{ article.tag }}</span>
+      </div>
+
+      <div class="featured-content">
+        <span class="article-category">
+          {{ article.categoryLabel }}
+        </span>
+
+        <h3>{{ article.title }}</h3>
+        <p>{{ article.description }}</p>
+
+        <div class="article-meta">
+          <span>
+            <i class="bi bi-clock"></i>
+            {{ article.readTime }} min read
+          </span>
+
+          <span>
+            <i class="bi bi-book"></i>
+            {{ article.level }}
+          </span>
+        </div>
+
+        <button
+          type="button"
+          class="read-link"
+          (click)="openArticle(article)">
+          Read Full Guide
+          <i class="bi bi-arrow-up-right"></i>
+        </button>
+      </div>
+    </article>
+
+    <!-- Article grid -->
+    <div class="row g-4 blog-grid">
+
+      <div
+        class="col-md-6 col-lg-4"
+        *ngFor="let article of regularArticles">
+
+        <article class="blog-card">
+
+          <div
+            class="blog-card-image"
+            [ngClass]="'image-' + article.category">
+
+            <i class="bi" [ngClass]="article.icon"></i>
+            <span>{{ article.tag }}</span>
+          </div>
+
+          <div class="blog-card-body">
+            <span class="article-category">
+              {{ article.categoryLabel }}
+            </span>
+
+            <h3>{{ article.title }}</h3>
+            <p>{{ article.description }}</p>
+
+            <div class="article-meta">
+              <span>
+                <i class="bi bi-clock"></i>
+                {{ article.readTime }} min read
+              </span>
+
+              <span>{{ article.level }}</span>
+            </div>
+
+            <button
+              type="button"
+              class="read-link"
+              (click)="openArticle(article)">
+              Read More
+              <i class="bi bi-arrow-right"></i>
+            </button>
+          </div>
+
+        </article>
+      </div>
+    </div>
+
+    <!-- No results -->
+    <div
+      class="no-results"
+      *ngIf="articleCount === 0">
+
+      <i class="bi bi-search"></i>
+      <h3>No articles found</h3>
+      <p>Try another search term or select a different category.</p>
+
+      <button
+        type="button"
+        class="btn btn-primary"
+        (click)="resetFilters()">
+        Show All Articles
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<!-- Read article modal -->
+<div
+  class="article-modal-backdrop"
+  *ngIf="selectedArticle as article"
+  (click)="closeArticle()">
+
+  <section
+    class="article-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    (click)="$event.stopPropagation()">
+
+    <button
+      type="button"
+      class="modal-close"
+      aria-label="Close article"
+      (click)="closeArticle()">
+      <i class="bi bi-x-lg"></i>
+    </button>
+
+    <span class="article-category">
+      {{ article.categoryLabel }}
+    </span>
+
+    <h2 id="modal-title">{{ article.title }}</h2>
+
+    <div class="article-meta">
+      <span>
+        <i class="bi bi-clock"></i>
+        {{ article.readTime }} min read
+      </span>
+      <span>{{ article.level }}</span>
+    </div>
+
+    <p class="modal-description">{{ article.description }}</p>
+
+    <div class="article-full-content">
+      {{ article.content }}
+    </div>
+
+    <button
+      type="button"
+      class="btn btn-primary mt-4"
+      (click)="closeArticle()">
+      Close Article
+    </button>
+
+  </section>
+</div>
+
+
+
+
+
+
+  <!-- CTA -->
+  <section class="blog-cta">
+    <div class="container">
+      <div class="blog-cta-inner">
+        <div>
+          <span>READY TO START LEARNING?</span>
+          <h2>Choose the Right Computer Course for You</h2>
+          <p>
+            Explore our course options and take your next step
+            toward practical digital skills.
+          </p>
+        </div>
+
+        <a href="courses.html" class="btn btn-light btn-lg">
+          Explore Courses <i class="bi bi-arrow-right ms-2"></i>
+        </a>
+      </div>
+    </div>
+  </section>

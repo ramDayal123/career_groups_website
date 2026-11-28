@@ -1,0 +1,537 @@
+
+:host {
+  display: block;
+  --adca-primary: #6554f5;
+  --adca-dark: #17213e;
+  --adca-muted: #63718a;
+  --adca-border: #e3e7f1;
+  --adca-bg: #f7f8fd;
+}
+
+.adca-hero {
+  padding: 35px 0 75px;
+  background:
+    radial-gradient(ellipse at 85% 5%, #e8eaff 0, transparent 38%),
+    linear-gradient(180deg, #fbfcff, #ffffff);
+}
+
+.breadcrumb-text {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--adca-muted);
+  margin-bottom: 50px;
+}
+
+.breadcrumb-text a {
+  color: var(--adca-primary);
+  text-decoration: none;
+}
+
+.course-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 16px;
+  margin-bottom: 22px;
+  border-radius: 30px;
+  background: #f0efff;
+  color: var(--adca-primary);
+  font-size: 12px;
+  letter-spacing: 1.4px;
+  font-weight: 800;
+}
+
+.badge-dot {
+  width: 8px;
+  height: 8px;
+  background: #16b98c;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #d7f7ec;
+}
+
+.adca-hero h1 {
+  color: var(--adca-dark);
+  font-size: clamp(38px, 5vw, 58px);
+  font-weight: 850;
+  letter-spacing: -1.7px;
+  margin-bottom: 10px;
+}
+
+.adca-hero h2 {
+  color: #283750;
+  font-size: clamp(19px, 2.2vw, 26px);
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.hero-description {
+  max-width: 650px;
+  margin: 22px 0 30px;
+  font-size: 17px;
+  color: var(--adca-muted);
+  line-height: 1.9;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.primary-btn,
+.secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 49px;
+  padding: 13px 22px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 750;
+  border: 1px solid transparent;
+  transition: 0.25s ease;
+  cursor: pointer;
+}
+
+.primary-btn {
+  background: var(--adca-primary);
+  color: white;
+}
+
+.primary-btn:hover {
+  background: #5140df;
+  color: white;
+  transform: translateY(-2px);
+}
+
+.secondary-btn {
+  border-color: var(--adca-border);
+  color: var(--adca-dark);
+  background: white;
+}
+
+.secondary-btn:hover {
+  border-color: var(--adca-primary);
+  color: var(--adca-primary);
+}
+
+.course-summary-card {
+  background: white;
+  padding: 35px;
+  border: 1px solid var(--adca-border);
+  border-radius: 22px;
+  box-shadow: 0 22px 65px rgba(25, 34, 70, 0.1);
+}
+
+.course-icon {
+  display: grid;
+  place-items: center;
+  width: 66px;
+  height: 66px;
+  background: #efedff;
+  color: var(--adca-primary);
+  border-radius: 18px;
+  font-size: 31px;
+  margin-bottom: 25px;
+}
+
+.summary-label,
+.section-heading > span,
+.section-eyebrow {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 1.6px;
+  font-weight: 800;
+  color: var(--adca-primary);
+  margin-bottom: 13px;
+}
+
+.course-summary-card h3 {
+  font-size: 30px;
+  color: var(--adca-dark);
+  font-weight: 850;
+  margin-bottom: 8px;
+}
+
+.course-summary-card > p {
+  font-size: 15px;
+  color: var(--adca-muted);
+  line-height: 1.7;
+}
+
+.summary-divider {
+  height: 1px;
+  background: var(--adca-border);
+  margin: 24px 0;
+}
+
+.summary-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 19px 0;
+  font-size: 13px;
+  color: var(--adca-muted);
+}
+
+.summary-item i {
+  font-size: 17px;
+  color: var(--adca-primary);
+}
+
+.summary-item strong {
+  color: #293750;
+  font-size: 13px;
+  margin-left: auto;
+  text-align: right;
+}
+
+.summary-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--adca-primary);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.summary-link:hover {
+  color: #4031ca;
+}
+
+.course-summary-card > small {
+  display: block;
+  margin-top: 20px;
+  color: var(--adca-muted);
+  font-size: 11px;
+}
+
+.content-section {
+  padding: 80px 0;
+  background: white;
+}
+
+.section-heading {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 45px;
+}
+
+.section-heading h2,
+.eligibility-section h2,
+.enquiry-card h2 {
+  font-size: clamp(27px, 3vw, 36px);
+  color: var(--adca-dark);
+  font-weight: 850;
+  line-height: 1.3;
+  margin-bottom: 15px;
+}
+
+.section-heading p,
+.eligibility-section p,
+.enquiry-card > .row p {
+  color: var(--adca-muted);
+  line-height: 1.9;
+  font-size: 15px;
+}
+
+.content-card {
+  height: 100%;
+  padding: 30px;
+  border: 1px solid var(--adca-border);
+  border-radius: 17px;
+  background: white;
+}
+
+.content-card h3 {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--adca-dark);
+  margin-bottom: 18px;
+}
+
+.content-card > p {
+  color: var(--adca-muted);
+  font-size: 14px;
+  line-height: 1.95;
+}
+
+.content-card h4 {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--adca-dark);
+  margin: 26px 0 18px;
+}
+
+.feature-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.feature-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  color: #4c5c76;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 14px 0;
+}
+
+.feature-list i {
+  color: #18ae83;
+  margin-top: 3px;
+}
+
+.benefits-card {
+  background: #fafaff;
+}
+
+.benefit-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin: 23px 0;
+}
+
+.benefit-icon {
+  flex-shrink: 0;
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  color: var(--adca-primary);
+  background: #efedff;
+  border-radius: 12px;
+  font-size: 20px;
+}
+
+.benefit-item h4 {
+  font-size: 14px;
+  margin: 2px 0 6px;
+}
+
+.benefit-item p {
+  color: var(--adca-muted);
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.eligibility-section {
+  padding: 80px 0;
+  background: #f6f7ff;
+}
+
+.eligibility-card {
+  padding: 28px;
+  border-radius: 17px;
+  background: white;
+  border: 1px solid var(--adca-border);
+}
+
+.eligibility-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin: 16px 0;
+  color: #394860;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.eligibility-row i {
+  color: #16ae83;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.eligibility-card p {
+  font-size: 12px;
+  border-top: 1px solid var(--adca-border);
+  padding-top: 15px;
+  margin-top: 20px;
+}
+
+.syllabus-card {
+  height: 100%;
+  position: relative;
+  padding: 30px 25px;
+  border: 1px solid var(--adca-border);
+  border-radius: 16px;
+  background: white;
+  transition: 0.25s ease;
+}
+
+.syllabus-card:hover {
+  border-color: #c5c0ff;
+  box-shadow: 0 15px 35px rgba(65, 52, 180, 0.08);
+  transform: translateY(-4px);
+}
+
+.module-number {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  color: #b8b3ee;
+  font-weight: 850;
+  font-size: 14px;
+}
+
+.syllabus-card > i {
+  display: block;
+  font-size: 30px;
+  color: var(--adca-primary);
+  margin-bottom: 25px;
+}
+
+.syllabus-card h3 {
+  font-size: 17px;
+  color: var(--adca-dark);
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.syllabus-card p {
+  font-size: 13px;
+  color: var(--adca-muted);
+  line-height: 1.9;
+  margin: 0;
+}
+
+.enquiry-section {
+  padding: 80px 0;
+  background:
+    radial-gradient(circle at 5% 10%, #eceaff, transparent 35%),
+    #f8f9fe;
+}
+
+.enquiry-card {
+  padding: 45px;
+  background: white;
+  border: 1px solid var(--adca-border);
+  border-radius: 22px;
+  box-shadow: 0 15px 50px rgba(25, 34, 70, 0.06);
+}
+
+.enquiry-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 22px;
+  color: var(--adca-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.enquiry-note i {
+  color: var(--adca-primary);
+}
+
+.enquiry-form {
+  padding: 25px;
+  background: #fafaff;
+  border: 1px solid var(--adca-border);
+  border-radius: 15px;
+}
+
+.enquiry-form label {
+  display: block;
+  margin: 15px 0 8px;
+  color: var(--adca-dark);
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.enquiry-form .form-control {
+  min-height: 47px;
+  font-size: 13px;
+  border-color: var(--adca-border);
+  border-radius: 8px;
+}
+
+.enquiry-form button {
+  margin-top: 22px;
+}
+
+.enquiry-form > small {
+  display: block;
+  margin-top: 14px;
+  color: var(--adca-muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.enquiry-success {
+  margin: 15px 0 0;
+  padding: 12px;
+  border-radius: 8px;
+  background: #eafaf2;
+  color: #08794e;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+@media (max-width: 767.98px) {
+  .adca-hero {
+    padding: 25px 0 50px;
+  }
+
+  .breadcrumb-text {
+    margin-bottom: 30px;
+  }
+
+  .adca-hero h1 {
+    letter-spacing: -1px;
+  }
+
+  .course-summary-card {
+    padding: 25px;
+  }
+
+  .content-section,
+  .eligibility-section,
+  .enquiry-section {
+    padding: 55px 0;
+  }
+
+  .enquiry-card {
+    padding: 25px 18px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .hero-actions a {
+    width: 100%;
+  }
+
+  .course-summary-card,
+  .content-card {
+    border-radius: 13px;
+  }
+
+  .section-heading {
+    margin-bottom: 30px;
+  }
+
+  .summary-item {
+    flex-wrap: wrap;
+  }
+
+  .summary-item strong {
+    margin-left: auto;
+  }
+
+  .enquiry-form {
+    padding: 18px;
+  }
+}

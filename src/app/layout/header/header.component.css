@@ -1,0 +1,414 @@
+/* =========================================
+   RESPONSIVE NAVBAR — DESKTOP, TABLET, MOBILE
+   Add this CSS below your existing navbar CSS
+========================================= */
+
+/* ---------- Base / Desktop ---------- */
+
+:host {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 1050;
+}
+
+.site-navbar {
+  position: relative;
+  width: 100%;
+  background: #ffffff;
+  border-bottom: 3px solid #6554c8;
+  box-shadow: 0 4px 18px rgba(28, 35, 65, 0.08);
+  padding: 12px 0;
+}
+
+.site-navbar .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Brand */
+
+.site-navbar .navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  color: #17213c;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-navbar .brand-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 62px;
+  flex: 0 0 62px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.site-navbar .brand-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.site-navbar .brand-copy {
+  display: flex;
+  flex-direction: column;
+  color: #17213c;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.site-navbar .brand-copy span {
+  margin-top: 2px;
+  color: #3157e8;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.1;
+}
+
+.site-navbar .brand-copy small {
+  margin-top: 5px;
+  color: #7b8498;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.7px;
+}
+
+/* Desktop links */
+
+.site-navbar .navbar-collapse {
+  align-items: center;
+}
+
+.site-navbar .navbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.site-navbar .nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 12px;
+  color: #35405a;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: 8px;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.site-navbar .nav-link:hover,
+.site-navbar .nav-link.active {
+  color: #6554c8;
+  background: rgba(101, 84, 200, 0.08);
+}
+
+/* Join branch button */
+
+.site-navbar .nav-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 11px 16px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+  white-space: nowrap;
+  border: 0;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #6554c8, #0067f4);
+  box-shadow: 0 5px 14px rgba(101, 84, 200, 0.2);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.site-navbar .nav-cta:hover {
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(101, 84, 200, 0.28);
+}
+
+/* Toggler */
+
+.site-navbar .navbar-toggler {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 42px;
+  padding: 8px;
+  border: 1px solid #e2e5f0;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: none;
+}
+
+.site-navbar .navbar-toggler:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(101, 84, 200, 0.15);
+}
+
+.site-navbar .navbar-toggler-icon {
+  width: 24px;
+  height: 24px;
+  background-size: 100% 100%;
+}
+
+/* =========================================
+   TABLET / SMALL LAPTOP
+========================================= */
+
+@media (max-width: 1199.98px) {
+  .site-navbar .brand-copy {
+    font-size: 23px;
+  }
+
+  .site-navbar .brand-copy span {
+    font-size: 20px;
+  }
+
+  .site-navbar .brand-copy small {
+    font-size: 8px;
+    letter-spacing: 1.4px;
+  }
+
+  .site-navbar .nav-link {
+    padding: 9px 8px;
+    font-size: 14px;
+  }
+
+  .site-navbar .nav-cta {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+}
+
+/* =========================================
+   MOBILE MENU
+   Bootstrap adds .show when the menu is open
+========================================= */
+
+@media (max-width: 991.98px) {
+  .site-navbar {
+    padding: 10px 0;
+  }
+
+  .site-navbar .container {
+    flex-wrap: wrap;
+  }
+
+  .site-navbar .navbar-brand {
+    gap: 8px;
+  }
+
+  .site-navbar .brand-icon {
+    width: 42px;
+    height: 42px;
+    flex-basis: 42px;
+  }
+
+  .site-navbar .brand-copy {
+    font-size: 19px;
+  }
+
+  .site-navbar .brand-copy span {
+    font-size: 12px;
+  }
+
+  .site-navbar .brand-copy small {
+    font-size: 7.5px;
+    letter-spacing: 0.8px;
+  }
+
+  .site-navbar .navbar-toggler {
+    display: inline-flex;
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+
+  /* CLOSED MENU */
+  .site-navbar .navbar-collapse:not(.show) {
+    display: none;
+  }
+
+  /* OPEN MENU */
+  .site-navbar .navbar-collapse.show {
+    display: block;
+    flex-basis: 100%;
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px 0 4px;
+    border-top: 1px solid #edf0f7;
+    animation: navbarOpen 0.22s ease;
+  }
+
+  .site-navbar .navbar-nav {
+    display: flex;
+    align-items: stretch;
+    gap: 3px;
+    width: 100%;
+  }
+
+  .site-navbar .nav-item {
+    width: 100%;
+  }
+
+  .site-navbar .nav-link {
+    display: flex;
+    justify-content: flex-start;
+    width: 100%;
+    padding: 11px 14px;
+    font-size: 15px;
+    border-radius: 7px;
+  }
+
+  .site-navbar .nav-cta {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: 7px;
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 575.98px) {
+  .site-navbar {
+    padding: 8px 0;
+  }
+
+  .site-navbar .container {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .site-navbar .brand-icon {
+    width: 44px;
+    height: 44px;
+    flex-basis: 44px;
+  }
+
+  .site-navbar .brand-copy {
+    font-size: 17px;
+  }
+
+  .site-navbar .brand-copy span {
+    font-size: 10px;
+    letter-spacing: 0.2px;
+  }
+
+  .site-navbar .brand-copy small {
+    margin-top: 3px;
+    font-size: 7px;
+    letter-spacing: 0.5px;
+  }
+
+  .site-navbar .navbar-toggler {
+    width: 40px;
+    height: 38px;
+    padding: 6px;
+  }
+
+  .site-navbar .navbar-toggler-icon {
+    width: 21px;
+    height: 21px;
+  }
+
+  .site-navbar .navbar-collapse.show {
+    margin-top: 10px;
+    padding-top: 10px;
+  }
+
+  .site-navbar .nav-link {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+
+  .site-navbar .nav-cta {
+    padding: 11px 14px;
+    font-size: 13px;
+  }
+}
+
+/* Extra-small phones */
+
+@media (max-width: 360px) {
+  .site-navbar .brand-icon {
+    width: 40px;
+    height: 40px;
+    flex-basis: 40px;
+  }
+
+  .site-navbar .brand-copy {
+    font-size: 15px;
+  }
+
+  .site-navbar .brand-copy span {
+    font-size: 13px;
+  }
+
+  .site-navbar .brand-copy small {
+    font-size: 7.5px;
+    letter-spacing: 0.5px;
+  }
+
+  .site-navbar .navbar-toggler {
+    width: 36px;
+    height: 36px;
+  }
+
+  .site-navbar .nav-link {
+    font-size: 13px;
+  }
+
+  .site-navbar .nav-cta {
+    font-size: 12px;
+  }
+}
+
+/* Menu opening animation */
+
+@keyframes navbarOpen {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Respect reduced-motion preference */
+
+@media (prefers-reduced-motion: reduce) {
+  .site-navbar *,
+  .site-navbar *::before,
+  .site-navbar *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

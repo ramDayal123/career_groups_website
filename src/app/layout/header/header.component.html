@@ -1,0 +1,99 @@
+
+<nav class="navbar navbar-expand-lg site-navbar">
+  <div class="container">
+
+    <a class="navbar-brand" routerLink="/page/index" aria-label="Career Institute home">
+      <span class="brand-icon">
+        <img src="assets/image/logo.jpeg" alt="Career Groups logo">
+      </span>
+
+      <span class="brand-copy">
+        Career Groups
+        <span>Of Computer Education</span>
+        <small>LEARN • BUILD • GROW</small>
+      </span>
+    </a>
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      (click)="toggleMenu()"
+      aria-controls="mainNav"
+      [attr.aria-expanded]="menuOpen"
+      aria-label="Toggle navigation">
+
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav" [class.show]="menuOpen">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1" (click)="closeMenu()">
+
+        <li class="nav-item">
+          <a class="nav-link"
+             routerLink="/page/index"
+             routerLinkActive="active"
+             [routerLinkActiveOptions]="{ exact: true }">
+            Home
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link"
+             routerLink="/page/about"
+             routerLinkActive="active">
+            About
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link"
+             routerLink="/page/courses"
+             routerLinkActive="active">
+            Courses
+          </a>
+        </li>
+
+       
+
+        <li class="nav-item">
+          <a class="nav-link"
+             routerLink="/page/certificate"
+             routerLinkActive="active">
+            Certificate
+          </a>
+        </li>
+ <li class="nav-item">
+          <a class="nav-link"
+             routerLink="/page/blog"
+             routerLinkActive="active">
+            Blog
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link"
+             routerLink="/page/contact"
+             routerLinkActive="active">
+            Contact
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link login-link"
+             routerLink="/login/stu-login"
+             routerLinkActive="active">
+            Login
+          </a>
+        </li>
+
+        <li class="nav-item ms-lg-2">
+          <a class="btn-primary-custom nav-cta"
+             routerLink="/page/join-branch">
+            Join New  Branch <i class="bi bi-arrow-up-right"></i>
+          </a>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</nav>
+

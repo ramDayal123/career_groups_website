@@ -1,0 +1,255 @@
+
+<section class="branch-banner">
+  <div class="container">
+    <span class="banner-tag">CAREER GROUPS OF COMPUTER EDUCATION</span>
+    <h1>Join New Branch</h1>
+    <p>Start your journey with us and grow your computer education institute.</p>
+  </div>
+</section>
+
+<div class="container branch-container">
+  <div class="registration-card">
+
+    <div class="form-title">
+      <div class="form-icon">CG</div>
+      <h2>REGISTRATION FORM</h2>
+      <p>Complete all required fields to register your new branch.</p>
+    </div>
+
+    <form [formGroup]="branchForm"
+          (ngSubmit)="submitForm()"
+          novalidate>
+
+      <!-- Personal details -->
+      <div class="section-heading">
+        <span class="section-number">01</span>
+        <div>
+          <h3>Applicant's Personal Details</h3>
+          <p>Please enter applicant's personal information.</p>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6">
+          <label for="applicantName">Applicant's Full Name <span>*</span></label>
+          <input id="applicantName" type="text" class="form-control"
+                 formControlName="applicantName"
+                 placeholder="Enter applicant's full name"
+                 autocomplete="name">
+          <small class="error" *ngIf="f.applicantName.touched && f.applicantName.invalid">
+            Please enter a name (at least 3 characters).
+          </small>
+        </div>
+
+        <div class="col-md-6">
+          <label for="fatherName">Father's Name <span>*</span></label>
+          <input id="fatherName" type="text" class="form-control"
+                 formControlName="fatherName"
+                 placeholder="Enter father's name">
+          <small class="error" *ngIf="f.fatherName.touched && f.fatherName.invalid">
+            Please enter father's name.
+          </small>
+        </div>
+
+        <div class="col-md-6">
+          <label>Gender <span>*</span></label>
+          <div class="gender-options">
+            <label class="gender-option">
+              <input type="radio" formControlName="gender" value="Male">
+              Male
+            </label>
+            <label class="gender-option">
+              <input type="radio" formControlName="gender" value="Female">
+              Female
+            </label>
+            <label class="gender-option">
+              <input type="radio" formControlName="gender" value="Other">
+              Other
+            </label>
+          </div>
+          <small class="error" *ngIf="f.gender.touched && f.gender.invalid">
+            Please select gender.
+          </small>
+        </div>
+
+        <div class="col-md-6">
+          <label for="instituteName">Name of Your Institute <span>*</span></label>
+          <input id="instituteName" type="text" class="form-control"
+                 formControlName="instituteName"
+                 placeholder="Enter institute name">
+          <small class="error" *ngIf="f.instituteName.touched && f.instituteName.invalid">
+            Institute name is required.
+          </small>
+        </div>
+      </div>
+
+      <!-- Contact details -->
+      <div class="section-heading">
+        <span class="section-number">02</span>
+        <div>
+          <h3>Contact Details</h3>
+          <p>Provide valid contact information.</p>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6">
+          <label for="email">E-mail Address <span>*</span></label>
+          <input id="email" type="email" class="form-control"
+                 formControlName="email"
+                 placeholder="example@email.com"
+                 autocomplete="email">
+          <small class="error" *ngIf="f.email.touched && f.email.invalid">
+            Please enter a valid email address.
+          </small>
+        </div>
+
+        <div class="col-md-6">
+          <label for="mobile">Mobile Number <span>*</span></label>
+          <input id="mobile" type="tel" inputmode="numeric"
+                 maxlength="10" class="form-control"
+                 formControlName="mobile"
+                 placeholder="Enter 10-digit mobile number">
+          <small class="error" *ngIf="f.mobile.touched && f.mobile.invalid">
+            Enter a valid 10-digit Indian mobile number.
+          </small>
+        </div>
+
+        <div class="col-md-6">
+          <label for="aadhaar">Aadhaar Card Number <span>*</span></label>
+          <input id="aadhaar" type="password" inputmode="numeric"
+                 maxlength="12" autocomplete="off"
+                 class="form-control" formControlName="aadhaar"
+                 placeholder="Enter 12-digit Aadhaar number">
+          <small class="field-hint">Your Aadhaar details must be handled securely.</small>
+          <small class="error" *ngIf="f.aadhaar.touched && f.aadhaar.invalid">
+            Enter a 12-digit Aadhaar number.
+          </small>
+        </div>
+
+        <div class="col-md-6">
+          <label for="whatsapp">WhatsApp Mobile Number <span>*</span></label>
+          <input id="whatsapp" type="tel" inputmode="numeric"
+                 maxlength="10" class="form-control"
+                 formControlName="whatsapp"
+                 placeholder="Enter WhatsApp number">
+          <small class="error" *ngIf="f.whatsapp.touched && f.whatsapp.invalid">
+            Enter a valid 10-digit WhatsApp number.
+          </small>
+        </div>
+      </div>
+
+      <!-- Address details -->
+      <div class="section-heading">
+        <span class="section-number">03</span>
+        <div>
+          <h3>Address Details</h3>
+          <p>Enter your institute's location.</p>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6">
+          <label for="state">State <span>*</span></label>
+          <select id="state" class="form-select"
+                  formControlName="state"
+                  (change)="onStateChange()">
+            <option value="">Select state...</option>
+            <option *ngFor="let state of states" [value]="state.code">
+              {{ state.name }} ({{ state.code }})
+            </option>
+          </select>
+          <small class="error" *ngIf="f.state.touched && f.state.invalid">
+            Please select a state.
+          </small>
+        </div>
+
+        <div class="col-md-6">
+          <label for="district">District <span>*</span></label>
+          <select id="district" class="form-select"
+                  formControlName="district">
+            <option value="">Select district...</option>
+            <option *ngFor="let district of districtOptions"
+                    [value]="district">
+              {{ district }}
+            </option>
+          </select>
+          <small class="field-hint" *ngIf="districtOptions.length === 0">
+            District options are available only for configured states.
+          </small>
+          <small class="error" *ngIf="f.district.touched && f.district.invalid">
+            Please select a district.
+          </small>
+        </div>
+
+        <div class="col-md-6">
+          <label for="town">Town / Village <span>*</span></label>
+          <input id="town" type="text" class="form-control"
+                 formControlName="town"
+                 placeholder="Enter town or village">
+          <small class="error" *ngIf="f.town.touched && f.town.invalid">
+            Please enter town or village.
+          </small>
+        </div>
+
+        <div class="col-md-6">
+          <label for="pincode">PIN Code <span>*</span></label>
+          <input id="pincode" type="text" inputmode="numeric"
+                 maxlength="6" class="form-control"
+                 formControlName="pincode"
+                 placeholder="Enter 6-digit PIN code">
+          <small class="error" *ngIf="f.pincode.touched && f.pincode.invalid">
+            Enter a valid 6-digit PIN code.
+          </small>
+        </div>
+      </div>
+
+      <!-- Declaration -->
+      <div class="declaration-card">
+        <h3>Declaration</h3>
+
+        <p>
+          <strong>1.</strong> This is to certify that all the information
+          submitted by me in this Online Registration Application Form is true
+          and correct to the best of my knowledge and belief. If any information
+          furnished by me is found to be incorrect, fake, misleading or illegal
+          at any point of time, I will be solely responsible for any financial,
+          social or legal action that may be taken against me.
+        </p>
+
+        <p>
+          <strong>2. Attention:</strong> Fee will not be refundable in any case.
+        </p>
+
+        <label class="declaration-check">
+          <input type="checkbox" formControlName="declaration">
+          <span>I have read and agree to the above declaration. <b>*</b></span>
+        </label>
+
+        <small class="error"
+               *ngIf="f.declaration.touched && f.declaration.invalid">
+          Please accept the declaration before submitting.
+        </small>
+      </div>
+
+      <div class="submit-area">
+        <button type="submit" class="submit-btn">
+          Submit Registration <span aria-hidden="true">→</span>
+        </button>
+
+        <button type="button" class="reset-btn" (click)="resetForm()">
+          Reset Form
+        </button>
+      </div>
+
+      <div class="success-message" role="status" *ngIf="successMessage">
+        {{ successMessage }}
+      </div>
+
+      <p class="required-note">
+        <span>*</span> All marked fields are required.
+      </p>
+
+    </form>
+  </div>
+</div>

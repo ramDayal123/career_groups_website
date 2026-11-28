@@ -1,0 +1,221 @@
+<!-- HERO -->
+<section class="course-hero">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-7">
+        <!--  <span class="hero-label">
+          <i class="bi bi-mortarboard-fill me-2 seyebrow"></i>
+          LEARN • PRACTICE • GROW
+        </span> -->
+
+        <span class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <i class="bi bi-mortarboard-fill me-2 seyebrow"></i>
+          LEARN • PRACTICE • GROW
+        </span>
+
+        <h1>Find the Right Computer Course for Your Career</h1>
+
+        <p>
+          Learn computer fundamentals, accounting, Tally Prime,
+          office applications, programming and web development
+          with practical training.
+        </p>
+
+        <a href="#all-courses" class="btn course-btn btn-lg">
+          Explore Courses <i class="bi bi-arrow-down ms-2"></i>
+        </a>
+
+        <a href="contact.html" class="btn btn-outline-light btn-lg ms-2">
+          Contact Us
+        </a>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="hero-info">
+          <div class="hero-info-icon">
+            <i class="bi bi-laptop"></i>
+          </div>
+          <h4>Practical Computer Training</h4>
+          <p>
+            Build useful skills for office work, accounting,
+            designing and technology careers.
+          </p>
+
+          <div class="hero-points">
+            <span><i class="bi bi-check-circle-fill"></i> Beginner-friendly</span>
+            <span><i class="bi bi-check-circle-fill"></i> Practical learning</span>
+            <span><i class="bi bi-check-circle-fill"></i> Online enquiry</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSE INTRO -->
+<section class="course-intro section-space">
+  <div class="container text-center">
+    <span class="section-label">OUR PROGRAMS</span>
+    <h2>Popular Computer Courses</h2>
+    <p class="section-description">
+      Choose a course according to your interests, education
+      and career goals.
+    </p>
+
+    <div class="row g-3 mt-4">
+      <div class="col-6 col-md-3">
+        <div class="quick-stat">
+          <i class="bi bi-calculator"></i>
+          <h5>Accounting</h5>
+          <p>Tally & GST</p>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-3">
+        <div class="quick-stat">
+          <i class="bi bi-microsoft"></i>
+          <h5>Office Skills</h5>
+          <p>Word & Excel</p>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-3">
+        <div class="quick-stat">
+          <i class="bi bi-code-slash"></i>
+          <h5>Technology</h5>
+          <p>Web & Coding</p>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-3">
+        <div class="quick-stat">
+          <i class="bi bi-palette"></i>
+          <h5>Designing</h5>
+          <p>DTP & Graphics</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ALL COURSES -->
+<section class="all-courses section-space" id="all-courses">
+  <div class="container">
+
+    <!-- Heading -->
+    <div class="courses-heading">
+      <div>
+        <span class="section-label">LEARN YOUR WAY</span>
+        <h2>Explore Our Courses</h2>
+        <p>Career Groups of Computer Education</p>
+      </div>
+
+      <div class="course-count">
+        <span>{{ filteredCourses.length }}</span>
+        Courses
+      </div>
+    </div>
+
+    <!-- Search -->
+    <div class="course-search">
+      <i class="bi bi-search"></i>
+
+      <input type="search" [(ngModel)]="searchText" placeholder="Search ADCA, Tally, Excel, DCA..."
+        aria-label="Search computer courses">
+    </div>
+
+    <!-- Angular Category Tabs -->
+    <div class="course-filters" role="group" aria-label="Filter courses">
+
+      <button *ngFor="let category of categories" type="button" class="filter-btn"
+        [class.active]="activeCategory === category.value" [attr.aria-pressed]="activeCategory === category.value"
+        (click)="selectCategory(category.value)">
+
+        {{ category.label }}
+      </button>
+    </div>
+
+    <!-- Course Grid -->
+    <div class="row g-4" *ngIf="filteredCourses.length > 0">
+
+      <div class="col-md-6 col-lg-4 course-item" *ngFor="let course of filteredCourses">
+
+        <article class="course-card">
+
+          <div class="course-icon" [ngClass]="course.color">
+            <i class="bi" [ngClass]="course.icon"></i>
+          </div>
+
+          <span class="course-tag">
+            {{ course.tag }}
+          </span>
+
+          <h3>{{ course.title }}</h3>
+
+          <h6>{{ course.subtitle }}</h6>
+
+          <p class="course-description">
+            {{ course.description }}
+          </p>
+
+          <div class="course-meta">
+            <span>
+              <i class="bi bi-clock"></i>
+              {{ course.duration }}
+            </span>
+
+            <span>
+              <i class="bi bi-person-check"></i>
+              {{ course.level }}
+            </span>
+          </div>
+
+          <a href="page/adca-details" class="course-link" [attr.aria-label]="'Enquire about ' + course.title">
+
+            Enquire Now
+            <i class="bi bi-arrow-right"></i>
+          </a>
+
+        </article>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div class="no-courses" *ngIf="filteredCourses.length === 0">
+
+      <i class="bi bi-search"></i>
+      <h4>No courses found</h4>
+      <p>Try another course name or choose a different category.</p>
+
+      <button type="button" class="reset-btn" (click)="clearFilters()">
+
+        Show All Courses
+      </button>
+    </div>
+
+    <!-- Note -->
+    <p class="duration-note">
+      *Course durations are examples. Confirm the duration,
+      eligibility, syllabus, fees and certification with
+      Career Groups of Computer Education before publishing.
+    </p>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="course-cta">
+  <div class="container">
+    <div class="cta-inner">
+      <div>
+        <span>READY TO START?</span>
+        <h2>Choose Your Course Today</h2>
+        <p>Contact our team to learn about batches, fees and admission.</p>
+      </div>
+      <a href="contact.html" class="btn cta-btn">
+        Enquire for Admission <i class="bi bi-arrow-right ms-2"></i>
+      </a>
+    </div>
+  </div>
+</section>

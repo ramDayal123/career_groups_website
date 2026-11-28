@@ -1,0 +1,80 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+main {
+  min-height: 65vh;
+}
+
+
+
+
+/* Back to Top Button */
+.back-to-top {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: linear-gradient(135deg, #0d6efd, #6610f2);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+
+  font-size: 22px;
+  cursor: pointer;
+  z-index: 9999;
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(15px);
+
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease,
+    transform 0.3s ease,
+    background 0.3s ease;
+  box-shadow: 0 5px 18px rgba(13, 110, 253, 0.3);
+}
+
+/* Show button */
+.back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Hover Effect */
+.back-to-top:hover {
+  background: linear-gradient(135deg, #6610f2, #0d6efd);
+  transform: translateY(-5px);
+  box-shadow: 0 8px 22px rgba(13, 110, 253, 0.45);
+}
+
+/* Keyboard focus */
+.back-to-top:focus-visible {
+  outline: 3px solid #ffc107;
+  outline-offset: 4px;
+}
+
+/* Mobile responsive */
+@media (max-width: 576px) {
+  .back-to-top {
+    right: 15px;
+    bottom: 15px;
+    width: 42px;
+    height: 42px;
+    font-size: 19px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top {
+    transition: none;
+  }
+}
