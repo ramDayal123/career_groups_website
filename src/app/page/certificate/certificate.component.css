@@ -1041,3 +1041,11 @@
     padding: 12px;
   }
 }
+
+.certificate-pagination .page-item {
+  flex: 0 0 auto;
+}
+
+.certificate-pagination .page-link {
+  white-space: nowrap;
+}

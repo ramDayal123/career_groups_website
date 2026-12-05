@@ -1,146 +1,122 @@
+
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { ApiService } from 'src/app/services/api-services';
 
 type CertificateStatus = 'Verified' | 'Pending';
 
 interface StudentCertificate {
+  _id?: string;
   id: string;
+  serialNo?: string;
+  registrationNo?: string;
   studentName: string;
-  email: string;
+  fatherName?: string;
+  email?: string;
   course: string;
   issueDate: string;
   status: CertificateStatus;
   image: string;
+  photo?: string;
 }
+
 @Component({
   selector: 'app-certificate',
   standalone: true,
-  imports: [CommonModule, FormsModule], 
+  imports: [CommonModule, FormsModule],
   templateUrl: './certificate.component.html',
   styleUrls: ['./certificate.component.css']
 })
-export class CertificateComponent {
+export class CertificateComponent implements OnInit {
 
- searchText = '';
+  certificates: StudentCertificate[] = [];
+
+  searchText = '';
   selectedCourse = '';
   selectedStatus = '';
 
   currentPage = 1;
   pageSize = 5;
 
-  certificates: StudentCertificate[] = [
-    {
-      id: 'CGCE-2026-001',
-      studentName: 'Rahul Sharma',
-      email: 'rahul@example.com',
-      course: 'ADCA',
-      issueDate: '2026-01-15',
-      status: 'Verified',
-      image: 'https://i.pravatar.cc/100?img=12'
-    },
-    {
-      id: 'CGCE-2026-002',
-      studentName: 'Priya Kumari',
-      email: 'priya@example.com',
-      course: 'DCA',
-      issueDate: '2026-02-10',
-      status: 'Verified',
-      image: 'https://i.pravatar.cc/100?img=47'
-    },
-    {
-      id: 'CGCE-2026-003',
-      studentName: 'Amit Kumar',
-      email: 'amit@example.com',
-      course: 'Tally',
-      issueDate: '2026-03-05',
-      status: 'Pending',
-      image: 'https://i.pravatar.cc/100?img=13'
-    },
-    {
-      id: 'CGCE-2026-004',
-      studentName: 'Neha Singh',
-      email: 'neha@example.com',
-      course: 'ADCA',
-      issueDate: '2026-03-12',
-      status: 'Verified',
-      image: 'https://i.pravatar.cc/100?img=44'
-    },
-    {
-      id: 'CGCE-2026-005',
-      studentName: 'Vikas Yadav',
-      email: 'vikas@example.com',
-      course: 'DCA',
-      issueDate: '2026-04-02',
-      status: 'Pending',
-      image: 'https://i.pravatar.cc/100?img=14'
-    },
-    {
-      id: 'CGCE-2026-006',
-      studentName: 'Anjali Verma',
-      email: 'anjali@example.com',
-      course: 'Tally',
-      issueDate: '2026-04-14',
-      status: 'Verified',
-      image: 'https://i.pravatar.cc/100?img=45'
-    },
-    {
-      id: 'CGCE-2026-007',
-      studentName: 'Rohit Gupta',
-      email: 'rohit@example.com',
-      course: 'ADCA',
-      issueDate: '2026-05-08',
-      status: 'Pending',
-      image: 'https://i.pravatar.cc/100?img=15'
-    },
-    {
-      id: 'CGCE-2026-008',
-      studentName: 'Pooja Patel',
-      email: 'pooja@example.com',
-      course: 'DCA',
-      issueDate: '2026-05-20',
-      status: 'Verified',
-      image: 'https://i.pravatar.cc/100?img=46'
-    },
-    {
-      id: 'CGCE-2026-009',
-      studentName: 'Sandeep Raj',
-      email: 'sandeep@example.com',
-      course: 'Tally',
-      issueDate: '2026-06-03',
-      status: 'Pending',
-      image: 'https://i.pravatar.cc/100?img=16'
-    },
-    {
-      id: 'CGCE-2026-010',
-      studentName: 'Simran Kaur',
-      email: 'simran@example.com',
-      course: 'ADCA',
-      issueDate: '2026-06-18',
-      status: 'Verified',
-      image: 'https://i.pravatar.cc/100?img=48'
-    },
-    {
-      id: 'CGCE-2026-011',
-      studentName: 'Deepak Mishra',
-      email: 'deepak@example.com',
-      course: 'DCA',
-      issueDate: '2026-07-04',
-      status: 'Pending',
-      image: 'https://i.pravatar.cc/100?img=17'
-    },
-    {
-      id: 'CGCE-2026-012',
-      studentName: 'Kavita Das',
-      email: 'kavita@example.com',
-      course: 'Tally',
-      issueDate: '2026-07-21',
-      status: 'Verified',
-      image: 'https://i.pravatar.cc/100?img=49'
-    }
-  ];
+  loading = false;
+  errorMessage = '';
 
-  // Statistics
+  constructor(private api: ApiService) {}
+
+  ngOnInit(): void {
+    this.getCertificates();
+  }
+
+  // GET REAL CERTIFICATE DATA
+  getCertificates(): void {
+    this.loading = true;
+    this.errorMessage = '';
+
+    this.api.get('/certificate/getDatacertificate').subscribe({
+      next: (response: any) => {
+        console.log('Certificate API Response:', response);
+
+        // Support common API response formats
+        let data: any[] = [];
+
+        if (Array.isArray(response)) {
+          data = response;
+        } else if (Array.isArray(response?.data)) {
+          data = response.data;
+        } else if (Array.isArray(response?.certificates)) {
+          data = response.certificates;
+        } else if (Array.isArray(response?.data?.certificates)) {
+          data = response.data.certificates;
+        } else if (Array.isArray(response?.result)) {
+          data = response.result;
+        }
+
+        // Map MongoDB fields to HTML fields
+        this.certificates = data.map((item: any) => ({
+          _id: item._id ?? '',
+          id: String(
+            item.serialNo ??
+            item.registrationNo ??
+            item._id ??
+            ''
+          ),
+          serialNo: item.serialNo ?? '',
+          registrationNo: item.registrationNo ?? '',
+          studentName: item.studentName ?? '',
+          fatherName: item.fatherName ?? '',
+          email: item.email ?? '',
+          course: item.course ?? '',
+          issueDate: item.issueDate ?? '',
+          image: item.photo ?? item.image ?? '',
+          photo: item.photo ?? '',
+
+          // Uses API status if backend provides it
+          status:
+            String(item.status ?? '').toLowerCase() === 'verified'
+              ? 'Verified'
+              : 'Pending'
+        }));
+
+        this.currentPage = 1;
+        this.loading = false;
+      },
+
+      error: (error: any) => {
+        console.error('Certificate GET API Error:', error);
+        this.errorMessage = 'Unable to load certificate records.';
+        this.certificates = [];
+        this.loading = false;
+      }
+    });
+  }
+
+  // REFRESH API DATA
+  refreshCertificates(): void {
+    this.getCertificates();
+  }
+
+  // STATISTICS
   get totalCount(): number {
     return this.certificates.length;
   }
@@ -151,19 +127,24 @@ export class CertificateComponent {
     ).length;
   }
 
-  // Search and filter
+  // SEARCH AND FILTER
   get filteredCertificates(): StudentCertificate[] {
     const search = this.searchText.trim().toLowerCase();
 
     return this.certificates.filter(certificate => {
+
       const matchesSearch =
         !search ||
-        certificate.studentName.toLowerCase().includes(search) ||
-        certificate.id.toLowerCase().includes(search);
+        (certificate.studentName || '').toLowerCase().includes(search) ||
+        (certificate.email || '').toLowerCase().includes(search) ||
+        (certificate.id || '').toLowerCase().includes(search) ||
+        (certificate.serialNo || '').toLowerCase().includes(search) ||
+        (certificate.registrationNo || '').toLowerCase().includes(search);
 
       const matchesCourse =
         !this.selectedCourse ||
-        certificate.course === this.selectedCourse;
+        certificate.course.toLowerCase() ===
+        this.selectedCourse.toLowerCase();
 
       const matchesStatus =
         !this.selectedStatus ||
@@ -173,7 +154,7 @@ export class CertificateComponent {
     });
   }
 
-  // Pagination
+  // PAGINATION
   get totalPages(): number {
     return Math.max(
       1,
@@ -219,11 +200,9 @@ export class CertificateComponent {
   }
 
   goToPage(page: number): void {
-    if (page < 1 || page > this.totalPages) {
-      return;
+    if (page >= 1 && page <= this.totalPages) {
+      this.currentPage = page;
     }
-
-    this.currentPage = page;
   }
 
   resetFilters(): void {
@@ -233,7 +212,8 @@ export class CertificateComponent {
     this.currentPage = 1;
   }
 
-  // Demo verification action
+  // VERIFY CERTIFICATE
+  // This changes only the current browser page state.
   verifyCertificate(certificate: StudentCertificate): void {
     if (certificate.status === 'Verified') {
       return;
@@ -242,10 +222,11 @@ export class CertificateComponent {
     certificate.status = 'Verified';
   }
 
-  // Download a sample certificate as an HTML file
+  // DOWNLOAD CERTIFICATE AS HTML
   downloadCertificate(certificate: StudentCertificate): void {
+
     const escapeHtml = (value: string): string =>
-      value.replace(/[&<>"']/g, character => {
+      String(value ?? '').replace(/[&<>"']/g, character => {
         const entities: Record<string, string> = {
           '&': '&amp;',
           '<': '&lt;',
@@ -260,15 +241,15 @@ export class CertificateComponent {
     const studentName = escapeHtml(certificate.studentName);
     const certificateId = escapeHtml(certificate.id);
     const course = escapeHtml(certificate.course);
-    const issueDate = new Date(
-      certificate.issueDate + 'T00:00:00'
-    ).toLocaleDateString('en-IN', {
-      day: '2-digit',
-      month: 'long',
-      year: 'numeric'
-    });
-
     const status = escapeHtml(certificate.status);
+
+    const issueDate = certificate.issueDate
+      ? new Date(certificate.issueDate).toLocaleDateString('en-IN', {
+          day: '2-digit',
+          month: 'long',
+          year: 'numeric'
+        })
+      : '';
 
     const html = `<!DOCTYPE html>
 <html lang="en">
@@ -283,6 +264,7 @@ export class CertificateComponent {
       padding: 30px;
       color: #172554;
     }
+
     .certificate {
       max-width: 850px;
       margin: 30px auto;
@@ -291,10 +273,11 @@ export class CertificateComponent {
       background: white;
       text-align: center;
     }
-    h1 { color: #9a7628; font-size: 36px; }
-    h2 { font-size: 30px; margin: 25px 0; }
+
+    h1 { color: #9a7628; font-size: 32px; }
+    h2 { font-size: 28px; margin: 25px 0; }
     .details { margin-top: 35px; line-height: 2; }
-    .note { font: 13px Arial, sans-serif; color: #555; }
+
     @media print {
       body { background: white; padding: 0; }
       .certificate { margin: 0 auto; }
@@ -304,21 +287,24 @@ export class CertificateComponent {
 <body>
   <div class="certificate">
     <h1>Career Groups of Computer Education</h1>
-    <h3>CERTIFICATE OF COMPLETION</h3>
-    <p>This sample certificate is presented to</p>
+    <h3>CERTIFICATE RECORD</h3>
+    <p>This certificate record belongs to</p>
     <h2>${studentName}</h2>
-    <p>for completing the course</p>
+    <p>Course</p>
     <h2>${course}</h2>
+
     <div class="details">
       <p><strong>Certificate ID:</strong> ${certificateId}</p>
       <p><strong>Issue Date:</strong> ${issueDate}</p>
-      <p><strong>Record Status:</strong> ${status}</p>
+      <p><strong>Status:</strong> ${status}</p>
     </div>
-    <p class="note">
-      DEMO DOCUMENT — Not an official certificate or proof of verification.
-    </p>
+
+    <p>Career Groups Of Computer Education</p>
   </div>
-  <script>window.onload = () => window.print();</script>
+
+  <script>
+    window.onload = () => window.print();
+  </script>
 </body>
 </html>`;
 
@@ -330,7 +316,8 @@ export class CertificateComponent {
     const link = document.createElement('a');
 
     link.href = url;
-    link.download = `${certificate.id}.html`;
+    link.download = `Certificate-${certificateId}.html`;
+
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -338,19 +325,11 @@ export class CertificateComponent {
     URL.revokeObjectURL(url);
   }
 
-  // Fallback if a student image fails to load
+  // IMAGE FALLBACK
   onImageError(event: Event): void {
     const image = event.target as HTMLImageElement;
 
     image.onerror = null;
-    image.src =
-      'data:image/svg+xml;charset=UTF-8,' +
-      encodeURIComponent(`
-        <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100">
-          <rect width="100" height="100" fill="#e2e8f0"/>
-          <circle cx="50" cy="36" r="18" fill="#94a3b8"/>
-          <path d="M15 95 Q15 60 50 60 Q85 60 85 95" fill="#94a3b8"/>
-        </svg>
-      `);
+    image.src = 'assets/image/default-user.png';
   }
 }

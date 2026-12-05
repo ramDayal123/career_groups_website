@@ -1,44 +1,252 @@
-<main class="auth-section institute-banner">
-  <div class="container">
-    <div class="auth-card">
-    <div>    <a class="btn-outline-custom mr-3" href="index.html"><i class="bi bi-house me-1"></i> Home</a></div> 
-      <div class="auth-logo">
 
+<main class="auth-section institute-banner">
+
+  <div class="container">
+
+    <div class="auth-card">
+
+      <div class="mb-3">
+        <a class="btn-outline-custom" routerLink="/">
+          <i class="bi bi-house me-1"></i> Home
+        </a>
+      </div>
+
+      <div class="auth-logo">
         <i class="bi bi-person-lock"></i>
+      </div>
+
+      <span class="eyebrow">
+        {{ isRegister ? 'Admin Registration' : 'Admin Portal' }}
+      </span>
+
+      <p class="text-muted small mt-2">
+        {{
+          isRegister
+            ? 'Create your administrator account'
+            : 'Sign in to your administrator account'
+        }}
+      </p>
+
+      <!-- SUCCESS / ERROR MESSAGE -->
+      <div
+        *ngIf="message"
+        class="alert"
+        [ngClass]="messageType === 'success'
+          ? 'alert-success'
+          : 'alert-danger'"
+        role="alert">
+
+        {{ message }}
 
       </div>
-     
-      <span class="eyebrow mr-2">Admin Portal</span>
-  
-      <form data-demo-form="login">
-        <div class="notice" aria-live="polite"></div>
+
+
+      <!-- ================= REGISTRATION FORM ================= -->
+
+      <form
+        *ngIf="isRegister"
+        #registerForm="ngForm"
+        (ngSubmit)="registerAdmin()">
+
+        <!-- Registration Key -->
+        <div class="mb-3">
+
+          <label class="form-label">Registration Key</label>
+
+          <input
+            class="form-control"
+            type="password"
+            name="key"
+            [(ngModel)]="registerData.key"
+            placeholder="Enter registration key"
+            required>
+
+        </div>
+
+        <!-- Email -->
+        <div class="mb-3">
+
+          <label class="form-label">Email Address</label>
+
+          <input
+            class="form-control"
+            type="email"
+            name="emailid"
+            [(ngModel)]="registerData.emailid"
+            placeholder="you@example.com"
+            autocomplete="username"
+            required>
+
+        </div>
+
+        <!-- Password -->
+        <div class="mb-3">
+
+          <label class="form-label">Password</label>
+
+          <div class="input-group">
+
+            <input
+              class="form-control"
+              [type]="showPassword ? 'text' : 'password'"
+              name="password"
+              [(ngModel)]="registerData.password"
+              placeholder="Enter your password"
+              minlength="6"
+              required>
+
+            <button
+              class="btn btn-outline-secondary"
+              type="button"
+              (click)="togglePassword()">
+
+              {{ showPassword ? 'Hide' : 'Show' }}
+
+            </button>
+
+          </div>
+
+        </div>
+
+        <button
+          type="submit"
+          class="btn-primary-custom w-100"
+          [disabled]="loading || registerForm.invalid">
+
+          {{ loading ? 'Please wait...' : 'Create Account' }}
+
+          <i class="bi bi-person-plus ms-2"></i>
+
+        </button>
+
+      </form>
+
+
+      <!-- ================= LOGIN FORM ================= -->
+
+      <form
+        *ngIf="!isRegister"
+        #loginForm="ngForm"
+        (ngSubmit)="loginAdmin()">
 
         <div class="mb-3">
-          <label class="form-label" for="loginEmail">Email Address</label>
-          <input class="form-control" id="loginEmail" name="email" type="email" autocomplete="username" placeholder="you@example.com" required>
+
+          <label class="form-label" for="loginEmail">
+            Email Address
+          </label>
+
+          <input
+            class="form-control"
+            id="loginEmail"
+            name="emailid"
+            type="email"
+            autocomplete="username"
+            placeholder="you@example.com"
+            [(ngModel)]="loginData.emailid"
+            required>
+
         </div>
 
         <div class="mb-3">
-          <label class="form-label" for="loginPassword">Password</label>
+
+          <label class="form-label" for="loginPassword">
+            Password
+          </label>
+
           <div class="input-group">
-            <input class="form-control" id="loginPassword" name="password" type="password" autocomplete="current-password" minlength="8" placeholder="Enter your password" required>
-            <button class="btn btn-outline-secondary" type="button" data-toggle-password="loginPassword" aria-label="Toggle password visibility">Show</button>
+
+            <input
+              class="form-control"
+              id="loginPassword"
+              name="password"
+              [type]="showPassword ? 'text' : 'password'"
+              autocomplete="current-password"
+              minlength="6"
+              placeholder="Enter your password"
+              [(ngModel)]="loginData.password"
+              required>
+
+            <button
+              class="btn btn-outline-secondary"
+              type="button"
+              (click)="togglePassword()">
+
+              {{ showPassword ? 'Hide' : 'Show' }}
+
+            </button>
+
           </div>
+
         </div>
 
         <div class="d-flex justify-content-between align-items-center mb-4">
+
           <div class="form-check">
-            <input class="form-check-input" type="checkbox" id="rememberMe">
-            <label class="form-check-label small" for="rememberMe">Remember me</label>
+
+            <input
+              class="form-check-input"
+              type="checkbox"
+              id="rememberMe"
+              name="rememberMe"
+              [(ngModel)]="rememberMe">
+
+            <label class="form-check-label small" for="rememberMe">
+              Remember me
+            </label>
+
           </div>
-          <a href="contact.html" class="small text-primary fw-bold">Need help?</a>
+
+          <a routerLink="/contact" class="small text-primary fw-bold">
+            Need help?
+          </a>
+
         </div>
 
-        <button type="submit" class="btn-primary-custom w-100">Sign In <i class="bi bi-arrow-right ms-2"></i></button>
-    
+        <button
+          type="submit"
+          class="btn-primary-custom w-100"
+          [disabled]="loading || loginForm.invalid">
+
+          {{ loading ? 'Please wait...' : 'Sign In' }}
+
+          <i class="bi bi-arrow-right ms-2"></i>
+
+        </button>
+
       </form>
 
-      <!-- <p class="text-muted-custom small mt-4 mb-0">This static demo does not authenticate users. Connect a backend before using real accounts.</p> -->
+
+      <!-- SWITCH FORM -->
+
+      <div class="text-center mt-4">
+
+        <p class="text-muted small mb-1">
+
+          {{
+            isRegister
+              ? 'Already have an admin account?'
+              : "Don't have an admin account?"
+          }}
+
+        </p>
+
+        <button
+          type="button"
+          class="btn btn-link fw-bold"
+          (click)="switchMode()">
+
+          {{
+            isRegister
+              ? 'Login Now'
+              : 'Create Admin Account'
+          }}
+
+        </button>
+
+      </div>
+
     </div>
+
   </div>
+
 </main>
