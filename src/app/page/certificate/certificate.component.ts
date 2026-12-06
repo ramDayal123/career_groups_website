@@ -332,4 +332,8 @@ export class CertificateComponent implements OnInit {
     image.onerror = null;
     image.src = 'assets/image/default-user.png';
   }
+
+
+
+  
 }
