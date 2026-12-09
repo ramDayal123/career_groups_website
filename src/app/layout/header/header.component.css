@@ -3,6 +3,146 @@
    Add this CSS below your existing navbar CSS
 ========================================= */
 
+
+
+/* =====================================
+   TOP INFORMATION HEADER
+===================================== */
+
+.top-header {
+  width: 100%;
+  background: #102d52;
+  color: #ffffff;
+  padding: 10px 0;
+  font-size: 12px;
+  position: relative;
+  z-index: 10000;
+}
+
+.top-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.top-info {
+  display: flex;
+  align-items: center;
+}
+
+.top-info span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+
+.top-contact {
+  display: flex;
+  align-items: center;
+  gap: 23px;
+}
+
+.top-contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.top-contact a i {
+  color: #ffbd50;
+  font-size: 14px;
+}
+
+.top-contact a:hover {
+  color: #ffbd50;
+}
+
+.top-contact .whatsapp-top {
+  background: #20b968;
+  padding: 7px 14px;
+  border-radius: 5px;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.top-contact .whatsapp-top i {
+  color: #ffffff;
+  font-size: 16px;
+}
+
+.top-contact .whatsapp-top:hover {
+  background: #159653;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* =====================================
+   TABLET RESPONSIVE
+===================================== */
+
+@media (max-width: 991px) {
+  .top-header {
+    padding: 9px 0;
+  }
+
+  .top-header-inner {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .top-info {
+    display: none;
+  }
+
+  .top-contact {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+}
+
+/* =====================================
+   MOBILE RESPONSIVE
+===================================== */
+
+@media (max-width: 576px) {
+  .top-header {
+    padding: 9px 5px;
+  }
+
+  .top-contact {
+    gap: 9px 14px;
+    font-size: 11px;
+  }
+
+  .top-contact a {
+    gap: 5px;
+  }
+
+  .top-contact .whatsapp-top {
+    padding: 6px 10px;
+  }
+}
+
+@media (max-width: 360px) {
+  .top-contact {
+    gap: 8px;
+  }
+
+  .top-contact a {
+    font-size: 10px;
+  }
+}
+
 /* ---------- Base / Desktop ---------- */
 
 :host {
@@ -17,7 +157,7 @@
   width: 100%;
   background: #ffffff;
   border-bottom: 3px solid #6554c8;
-  box-shadow: 0 4px 18px rgba(28, 35, 65, 0.08);
+ box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
   padding: 12px 0;
 }
 
@@ -67,13 +207,14 @@
   font-size: 26px;
   font-weight: 800;
   line-height: 1.1;
+  font-family: system-ui;
 }
 
 .site-navbar .brand-copy span {
   margin-top: 2px;
   color: #3157e8;
   font-size: 20px;
-  font-weight: 600;
+  font-weight: 800;
   letter-spacing: 0;
   line-height: 1.1;
 }
@@ -421,5 +562,77 @@
   .site-navbar *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+
+
+/* =====================================
+   TOP INFORMATION HEADER
+===================================== */
+
+.top-header {
+  width: 100%;
+  background: #102d52;
+  color: #ffffff;
+  padding: 10px 0;
+  font-size: 12px;
+  position: relative;
+  z-index: 1051;
+}
+
+.top-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.top-info span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.top-info i {
+  color: #0067f4;;
+  font-size: 15px;
+}
+
+.top-contact {
+  display: flex;
+  align-items: center;
+  gap: 23px;
+}
+
+.top-contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+
+
+.top-contact .whatsapp-top {
+  background: #20b968;
+  padding: 7px 14px;
+  border-radius: 5px;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.top-contact .whatsapp-top i {
+  color: #ffffff;
+}
+
+/* TABLET AND MOBILE: HIDE TOP HEADER */
+
+@media (max-width: 991.98px) {
+  .top-header {
+    display: none !important;
   }
 }

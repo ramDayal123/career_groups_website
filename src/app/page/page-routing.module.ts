@@ -8,6 +8,7 @@ import { CertificateComponent } from './certificate/certificate.component';
 import { ContactUsComponent } from './contact-us/contact-us.component';
 import { CreateNewBranchComponent } from './create-new-branch/create-new-branch.component';
 import { AdcaDetailsComponent } from './coures-details/adca-details/adca-details.component';
+import { GalleryComponent } from './gallery/gallery.component';
 
 
 
@@ -18,9 +19,10 @@ const routes: Routes = [
   {path:'courses', component: CoursesComponent},
   {path:'blog', component: BlogComponent},
   {path:'certificate', component: CertificateComponent},
-
+  {path:'gallery', component: GalleryComponent},
   {path:'contact', component:ContactUsComponent},
   {path:'join-branch', component:CreateNewBranchComponent},
+ 
 
   {path:'adca-details', component:AdcaDetailsComponent}
 ];

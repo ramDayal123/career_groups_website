@@ -5,9 +5,9 @@
 
 
 .auth-section {
-  display: flex;
+  /* display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: center; */
   min-height: calc(100vh - 145px);
   padding: 55px 15px;
  
@@ -97,7 +97,7 @@
 }
 
 .auth-card .input-group .btn {
-  border-color: #e2e5ef;
+  border-color:#ffff;
   border-radius: 0 9px 9px 0;
   font-size: 13px;
 }

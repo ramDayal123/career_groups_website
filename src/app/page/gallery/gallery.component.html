@@ -1,0 +1,386 @@
+
+<section class="cg-gallery">
+
+  <!-- HERO SECTION -->
+  <!-- <header class="gallery-hero">
+    <div class="hero-shape shape-one"></div>
+    <div class="hero-shape shape-two"></div>
+
+    <div class="container hero-container">
+
+      <div class="hero-breadcrumb">
+        <a routerLink="/">Home</a>
+        <i class="bi bi-chevron-right"></i>
+        <span>Gallery</span>
+      </div>
+
+      <div class="hero-content">
+
+        <div class="hero-label">
+          <span class="label-dot"></span>
+          LIFE AT CAREER GROUPS
+        </div>
+
+        <h1>
+          Moments of Learning.<br>
+          <span>Memories of Success.</span>
+        </h1>
+
+        <p>
+          Explore the vibrant journey of Career Groups Of Computer
+          Education through student achievements, classroom activities,
+          special events and unforgettable experiences.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#gallery" class="primary-btn">
+            Explore Gallery
+            <i class="bi bi-arrow-up-right"></i>
+          </a>
+
+          <div class="hero-note">
+            <i class="bi bi-camera-fill"></i>
+            <span>Our Journey in Pictures</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="hero-footer">
+        <span>LEARN • BUILD • GROW</span>
+        <span>01 / OUR GALLERY</span>
+      </div>
+
+    </div>
+  </header> -->
+
+ 
+<!-- Gallery Hero -->
+<header class="blog-hero gallery-hero">
+  <div class="container">
+    <div class="row align-items-center g-4">
+
+      <div class="col-lg-7">
+
+        <span class="section-badge">
+          <i class="bi bi-images"></i>
+          EXPLORE • EXPERIENCE • MEMORIES
+        </span>
+
+        <h1>
+          Moments That<br>
+          <span>Make Learning Special.</span>
+        </h1>
+
+        <p>
+          Explore life at Career Groups Of Computer Education through
+          our gallery. Discover classroom activities, student achievements,
+          practical training, events and memorable moments.
+        </p>
+
+        <a href="#gallery" class="btn btn-primary btn-lg">
+          Explore Gallery
+          <i class="bi bi-arrow-down ms-2"></i>
+        </a>
+
+      </div>
+
+      <div class="col-lg-5">
+
+        <div class="blog-hero-card">
+
+          <div class="hero-icon">
+            <i class="bi bi-camera-fill"></i>
+          </div>
+
+          <span class="hero-card-label">LIFE AT CAREER GROUPS</span>
+
+          <h3>Every Picture Tells a Story</h3>
+
+          <p>
+            Learning together. Growing together. Creating memories
+            that last forever.
+          </p>
+
+          <div class="hero-skills">
+            <span>
+              <i class="bi bi-check-circle-fill"></i>
+              Student Activities
+            </span>
+
+            <span>
+              <i class="bi bi-check-circle-fill"></i>
+              Events & Celebrations
+            </span>
+
+            <span>
+              <i class="bi bi-check-circle-fill"></i>
+              Achievements & Memories
+            </span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</header>
+
+
+  <!-- MAIN GALLERY -->
+  <main class="container gallery-main" id="gallery">
+
+    <!-- INTRO -->
+    <div class="gallery-intro">
+
+      <div class="intro-heading">
+        <span class="section-label">
+          <span></span> EXPLORE OUR WORLD
+        </span>
+
+        <h2>
+          Every Picture Has<br>
+          <span>A Story To Tell.</span>
+        </h2>
+      </div>
+
+      <div class="intro-description">
+        <p>
+          From everyday classroom moments to extraordinary
+          achievements, discover the experiences that make
+          our institute special.
+        </p>
+
+        <div class="intro-line"></div>
+      </div>
+
+    </div>
+
+
+    <!-- STATISTICS -->
+    <div class="gallery-stats">
+
+      <div class="stat-card">
+        <div class="stat-icon">
+          <i class="bi bi-images"></i>
+        </div>
+        <div>
+          <h3>{{ galleryImages.length }}+</h3>
+          <p>Memorable Moments</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">
+          <i class="bi bi-mortarboard-fill"></i>
+        </div>
+        <div>
+          <h3>100%</h3>
+          <p>Learning & Growth</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">
+          <i class="bi bi-award-fill"></i>
+        </div>
+        <div>
+          <h3>Special</h3>
+          <p>Student Achievements</p>
+        </div>
+      </div>
+
+    </div>
+
+
+    <!-- GALLERY HEADER -->
+    <div class="gallery-heading">
+
+      <div>
+        <span class="section-label">OUR COLLECTION</span>
+        <h2>Discover Our Moments</h2>
+      </div>
+
+      <div class="gallery-count">
+        <strong>{{ filteredImages.length }}</strong>
+        <span>Photos Available</span>
+      </div>
+
+    </div>
+
+
+    <!-- FILTER BUTTONS -->
+    <div class="gallery-filters">
+
+      <button
+        *ngFor="let category of categories"
+        type="button"
+        [class.active]="selectedCategory === category"
+        (click)="filterGallery(category)">
+
+        <i
+          class="bi"
+          [ngClass]="{
+            'bi-grid-fill': category === 'All',
+            'bi-calendar-event': category === 'Events',
+            'bi-people-fill': category === 'Students',
+            'bi-pc-display': category === 'Classroom',
+            'bi-award-fill': category === 'Certificates'
+          }">
+        </i>
+
+        {{ category }}
+
+      </button>
+
+    </div>
+
+
+    <!-- IMAGE GRID -->
+    <div class="gallery-grid">
+
+      <div
+        class="gallery-card"
+        *ngFor="let image of filteredImages; let i = index"
+        [class.featured-card]="i === 0">
+
+        <div
+          class="gallery-image"
+          (click)="openImage(image)">
+
+          <img
+            [src]="image.image"
+            [alt]="image.title"
+            loading="lazy">
+          <div class="image-number">
+            {{ (i + 1).toString().padStart(2, '0') }}
+          </div>
+
+          <div class="image-overlay">
+            <div class="image-details">
+              <span class="category-tag">
+                {{ image.category }}
+              </span>
+              <h3>{{ image.title }}</h3>
+              <p>Career Groups Of Computer Education</p>
+            </div>
+
+            <button
+              type="button"
+              class="image-view-btn"
+              aria-label="View image"
+              (click)="$event.stopPropagation(); openImage(image)">
+              <i class="bi bi-arrow-up-right"></i>
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- EMPTY STATE -->
+    <div
+      class="empty-gallery"
+      *ngIf="filteredImages.length === 0">
+
+      <i class="bi bi-images"></i>
+
+      <h3>No Photos Found</h3>
+
+      <p>There are currently no photos in this category.</p>
+
+      <button
+        type="button"
+        (click)="filterGallery('All')">
+        View All Photos
+      </button>
+
+    </div>
+
+
+  </main>
+
+
+  <!-- LIGHTBOX -->
+  <div
+    class="gallery-lightbox"
+    *ngIf="selectedImage"
+    (click)="closeImage()">
+
+    <div class="lightbox-top">
+
+      <div class="lightbox-brand">
+        <i class="bi bi-camera-fill"></i>
+        <span>CAREER GROUPS GALLERY</span>
+      </div>
+
+      <button
+        type="button"
+        class="lightbox-close"
+        (click)="closeImage()">
+
+        <i class="bi bi-x-lg"></i>
+
+      </button>
+
+    </div>
+
+    <button
+      type="button"
+      class="lightbox-nav prev"
+      aria-label="Previous image"
+      (click)="$event.stopPropagation(); previousImage()">
+
+      <i class="bi bi-chevron-left"></i>
+
+    </button>
+
+    <div
+      class="lightbox-body"
+      (click)="$event.stopPropagation()">
+
+      <div class="lightbox-image-wrapper">
+
+        <img
+          [src]="selectedImage.image"
+          [alt]="selectedImage.title">
+
+      </div>
+
+      <div class="lightbox-caption">
+
+        <div>
+          <span>{{ selectedImage.category }}</span>
+          <h3>{{ selectedImage.title }}</h3>
+        </div>
+
+        <div class="lightbox-counter">
+          {{ filteredImages.indexOf(selectedImage) + 1 }}
+          /
+          {{ filteredImages.length }}
+        </div>
+
+      </div>
+
+    </div>
+
+    <button
+      type="button"
+      class="lightbox-nav next"
+      aria-label="Next image"
+      (click)="$event.stopPropagation(); nextImage()">
+
+      <i class="bi bi-chevron-right"></i>
+
+    </button>
+
+  </div>
+
+
+
+  
+</section>

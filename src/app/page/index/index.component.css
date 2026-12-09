@@ -740,9 +740,9 @@
   text-align: left;
 }
 .student-profile img {
-  width: 49px;
-  height: 49px;
-  border-radius: 50%;
+     width: 100px;
+    height: 100px;
+    border-radius: 50%;
   object-fit: cover;
 }
 .student-profile strong,
