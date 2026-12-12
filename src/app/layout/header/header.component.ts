@@ -35,6 +35,14 @@ menuOpen = false;
   // Open and close mobile menu
   toggleMenu(): void {
     this.menuOpen = !this.menuOpen;
+
+    if (this.menuOpen) {
+      window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: 'smooth'
+      });
+    }
   }
 
   // Close mobile menu

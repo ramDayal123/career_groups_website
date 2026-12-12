@@ -134,6 +134,7 @@
   border-radius: 50%;
   filter: blur(1px);
   pointer-events: none;
+  animation: orbDrift 8s ease-in-out infinite alternate;
 }
 .orb-one {
   top: 80px;
@@ -148,10 +149,12 @@
   width: 280px;
   height: 280px;
   background: rgba(127, 75, 226, 0.06);
+  animation-delay: -4s;
 }
 .hero-visual {
   position: relative;
   padding: 15px 10px 25px 15px;
+  animation: heroVisualIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
 }
 .hero-image-frame {
   position: relative;
@@ -175,6 +178,10 @@
 }
 .hero-slider .carousel-item {
   position: relative;
+  overflow: hidden;
+}
+.hero-slider .carousel-item.active .hero-image {
+  animation: heroImageZoom 6s ease-out both;
 }
 .hero-slider .carousel-item::after {
   position: absolute;
@@ -195,6 +202,9 @@
   bottom: 57px;
   left: 12%;
   color: #fff;
+}
+.hero-slider .carousel-item.active .hero-caption {
+  animation: heroCaptionIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
 }
 .hero-badge {
   display: inline-flex;
@@ -697,76 +707,102 @@
   font-size: 10px;
 }
 .testimonial-section {
-  background: linear-gradient(180deg, #f8f9fd, #fff);
+  background: linear-gradient(180deg, #fbfcff, #fff);
 }
 .testimonial-carousel {
-  max-width: 790px;
+  max-width: 1050px;
   margin: 0 auto;
 }
 .testimonial-card {
   position: relative;
-  padding: 42px 48px 35px;
-  border: 1px solid #e8ebf4;
-  border-radius: 24px;
+  /* min-height: 440px; */
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  align-items: center;
+  gap: 55px;
+  padding: 48px 70px 48px 55px;
+  border: 1px solid #eef0f6;
+  border-radius: 18px;
   background: #fff;
-  box-shadow: var(--shadow);
-  text-align: center;
+  box-shadow: 0 12px 38px rgb(23 33 60 / 8%);
 }
 .quote-mark {
   position: absolute;
-  top: 20px;
-  left: 25px;
+  top: 22px;
+  left: 28px;
   color: #e8ecff;
   font-size: 42px;
 }
+.testimonial-photo {
+  width: 260px;
+  height: 260px;
+  border-radius: 14px;
+  object-fit: cover;
+  object-position: center;
+  box-shadow: 0 16px 35px rgb(49 87 232 / 12%);
+}
+.testimonial-content {
+  min-width: 0;
+  text-align: left;
+}
 .testimonial-stars {
-  margin: 6px 0 18px;
+  margin: 0 0 18px;
   font-size: 15px;
 }
 .testimonial-card blockquote {
   max-width: 620px;
-  margin: 0 auto 26px;
-  color: #46516a;
+  margin: 0 0 26px;
+  color: #4b5570;
   font-family: var(--font-family);
-  font-size: clamp(16px, 2vw, 20px);
+  font-size: clamp(20px, 2.2vw, 25px);
   font-weight: 600;
-  line-height: 1.75;
+  line-height: 1.55;
+  text-wrap: pretty;
 }
 .student-profile {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 12px;
+  justify-content: flex-start;
+  gap: 10px;
   text-align: left;
 }
-.student-profile img {
-     width: 100px;
-    height: 100px;
-    border-radius: 50%;
-  object-fit: cover;
+.student-profile > div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1.35;
 }
 .student-profile strong,
 .student-profile small {
   display: block;
 }
 .student-profile strong {
-  font-size: 12px;
+  color: #20283a;
+  font-size: 15px;
 }
 .student-profile small {
-  margin-top: 4px;
+  margin-top: 6px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 13px;
 }
 .profile-check {
+  grid-column: 3;
+  grid-row: 1;
   color: var(--primary);
-  font-size: 16px;
+  font-size: 18px;
 }
 .testimonial-controls {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 22px;
-  margin-top: 25px;
+  gap: 35px;
+  margin-top: 32px;
+}
+.testimonial-controls .circle-control {
+  width: 54px;
+  height: 54px;
+  font-size: 18px;
 }
 .testimonial-controls .carousel-indicators {
   position: static;
@@ -1076,6 +1112,73 @@
 .reveal-delay {
   transition-delay: 0.13s;
 }
+.hero-animate {
+  animation: heroContentIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero-delay-1 {
+  animation-delay: 0.08s;
+}
+.hero-delay-2 {
+  animation-delay: 0.16s;
+}
+.hero-delay-3 {
+  animation-delay: 0.24s;
+}
+.hero-delay-4 {
+  animation-delay: 0.32s;
+}
+.hero-delay-5 {
+  animation-delay: 0.40s;
+}
+.hero-delay-6 {
+  animation-delay: 0.48s;
+}
+@keyframes heroContentIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes heroVisualIn {
+  from {
+    opacity: 0;
+    transform: translateX(36px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+@keyframes heroImageZoom {
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes heroCaptionIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes orbDrift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(18px, -14px, 0);
+  }
+}
 @keyframes float {
   0%,
   100% {
@@ -1204,6 +1307,8 @@
   }
   .hero-section h1 {
     margin-top: 18px;
+    font-size: clamp(34px, 10vw, 56px);
+    letter-spacing: -1.5px;
   }
   .hero-actions .btn-primary-custom,
   .hero-actions .btn-outline-custom {
@@ -1224,7 +1329,7 @@
     border-radius: 15px;
   }
   .hero-image {
-    height: 330px;
+    height: clamp(250px, 82vw, 330px);
   }
   .hero-caption {
     right: 11%;
@@ -1325,20 +1430,50 @@
     right: 0;
   }
   .testimonial-card {
+    min-height: 360px;
+    grid-template-columns: 1fr;
+    gap: 22px;
     padding: 38px 22px 27px;
     border-radius: 18px;
+  }
+  .testimonial-photo {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto;
+    border-radius: 50%;
+  }
+  .testimonial-content {
+    text-align: center;
   }
   .quote-mark {
     top: 12px;
     left: 14px;
     font-size: 32px;
   }
-  .testimonial-card blockquote {
-    font-size: 15px;
+  .testimonial-stars {
+    margin-bottom: 18px;
   }
-  .student-profile img {
-    width: 42px;
-    height: 42px;
+  .testimonial-card blockquote {
+    margin-bottom: 24px;
+    font-size: 18px;
+  }
+  .student-profile {
+    justify-content: center;
+    gap: 12px;
+  }
+  .student-profile strong {
+    font-size: 13px;
+  }
+  .student-profile small {
+    font-size: 12px;
+  }
+  .testimonial-controls {
+    gap: 18px;
+    margin-top: 24px;
+  }
+  .testimonial-controls .circle-control {
+    width: 48px;
+    height: 48px;
   }
   .cta-section {
     padding-bottom: 60px;

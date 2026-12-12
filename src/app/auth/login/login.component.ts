@@ -150,7 +150,6 @@ export class LoginComponent {
           response.message || 'Login successful',
           true
         );
-        console.log('Admin Login Response:', response);
         window.location.href = 'https://admin.careergroups.in/certificates';
         // Add dashboard navigation after secure
         // authentication/session implementation.

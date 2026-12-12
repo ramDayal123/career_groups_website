@@ -29,10 +29,6 @@
   pointer-events: none;
 }
 
-.btn-light-custom {
-    color: #273eae;
-    background: #fff;
-}
 .about-orb-one {
   top: 100px;
   left: -100px;
@@ -482,82 +478,6 @@
   line-height: 1.8;
 }
 
-.about-cta-section {
-  padding: 10px 0 90px;
-}
-
-.about-cta-panel {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 30px;
-  overflow: hidden;
-  padding: 48px 55px;
-  border-radius: 26px;
-  color: #fff;
-  background: linear-gradient(120deg, #233b9e, #4c54d9 60%, #7549d7);
-  box-shadow: 0 25px 60px rgba(54,68,185,.22);
-}
-
-.about-cta-decoration {
-  position: absolute;
-  top: -130px;
-  right: 20%;
-  width: 300px;
-  height: 300px;
-  border: 1px solid rgba(255,255,255,.14);
-  border-radius: 50%;
-  box-shadow: 0 0 0 35px rgba(255,255,255,.035),
-              0 0 0 70px rgba(255,255,255,.025);
-}
-
-.about-cta-copy,
-.about-cta-actions {
-  position: relative;
-  z-index: 1;
-}
-
-.about-cta-copy .section-kicker {
-  color: #d8ddff;
-}
-
-.about-cta-copy h2 {
-  max-width: 590px;
-  margin: 12px 0;
-  font-size: clamp(28px, 3.4vw, 40px);
-  font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: -1px;
-      color: white;
-}
-
-.about-cta-copy h2 span {
-  color: #c4d2ff;
-}
-
-.about-cta-copy p {
-  max-width: 510px;
-  margin: 0;
-  color: rgba(255,255,255,.78);
-  font-size: 13px;
-  line-height: 1.8;
-}
-
-.about-cta-actions {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 13px;
-  flex-shrink: 0;
-}
-
-.about-cta-contact {
-  color: #fff;
-  font-size: 11px;
-  font-weight: 700;
-}
-
 @keyframes aboutFloat {
   0%, 100% {
     transform: translateY(0);
@@ -594,10 +514,6 @@
     height: 390px;
   }
 
-  .about-cta-panel {
-    align-items: flex-start;
-    padding: 40px;
-  }
 }
 
 /* Mobile */
@@ -627,10 +543,6 @@
     height: 350px;
   }
 
-  .about-cta-panel {
-    flex-direction: column;
-    padding: 32px;
-  }
 }
 
 /* Small mobile */
@@ -716,23 +628,6 @@
     border-radius: 18px;
   }
 
-  .about-cta-section {
-    padding-bottom: 60px;
-  }
-
-  .about-cta-panel {
-    gap: 24px;
-    padding: 29px 24px;
-    border-radius: 20px;
-  }
-
-  .about-cta-copy h2 {
-    font-size: 30px;
-  }
-
-  .about-cta-actions {
-    align-items: flex-start;
-  }
 }
 
 /* Accessibility: reduce motion if requested by the device */

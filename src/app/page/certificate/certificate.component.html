@@ -19,16 +19,16 @@
           and review verification records for Career Groups of Computer Education.
         </p>
 
-        <div class="d-flex flex-wrap gap-3">
+        <div class="gap-3">
           <a href="#certificate-list" class="btn btn-primary btn-lg">
             View Certificates
             <i class="bi bi-arrow-right ms-2"></i>
           </a>
 
-          <a href="#certificate-search" class="btn btn-outline-primary btn-lg">
+          <!-- <a href="#certificate-search" class="btn btn-outline-primary btn-lg">
             <i class="bi bi-search me-2"></i>
             Search Certificate
-          </a>
+          </a> -->
         </div>
       </div>
 
@@ -201,6 +201,7 @@
           <tr>
             <th>Student</th>
             <th>Certificate ID</th>
+            <th>Registration No.</th>
             <th>Course</th>
             <th>Issue Date</th>
             <th>Status</th>
@@ -234,6 +235,9 @@
 
             <td>
               <span class="fw-semibold">{{ certificate.id }}</span>
+            </td>
+            <td>
+              <span class="fw-semibold">{{ certificate.registrationNo }}</span>
             </td>
 
             <td>{{ certificate.course }}</td>
@@ -354,8 +358,8 @@
   </section>
 
   <p class="text-secondary small mt-3">
-    Note: These are demo records. Verification is stored only in the
-    current browser session's page state. The download creates a sample
-    HTML certificate, not an official PDF.
+    Note: These are demo records. Verification only changes this page's
+    state. Downloads create a sample two-page certificate and marksheet PDF,
+    not an official certificate.
   </p>
 </main>

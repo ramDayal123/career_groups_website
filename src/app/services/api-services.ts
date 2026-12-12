@@ -14,9 +14,7 @@ export class ApiService {
    // private baseUrl: string = environment.local_baseUrl;
   
   
-  constructor(private http: HttpClient) {
-    console.log('Base URL:', this.baseUrl);
-  }
+  constructor(private http: HttpClient) {}
  
   post(endpoint: string, data: any): Observable<any> { 
     return this.http.post<any>(this.baseUrl + endpoint, data)

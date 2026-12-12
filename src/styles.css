@@ -474,10 +474,32 @@ section, .section, .page-section {
   }
 
   /* Forms */
-  input, select, textarea {
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
     width: 100%;
     min-width: 0;
     font-size: 16px; /* prevents iOS zoom on focus */
+  }
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    width: 1.125rem;
+    min-width: 1.125rem;
+    height: 1.125rem;
+    flex: 0 0 auto;
+  }
+
+  .filter-btn,
+  .gallery-filters button,
+  .lightbox-nav,
+  .lightbox-close {
+    min-height: 44px;
+  }
+
+  .lightbox-nav,
+  .lightbox-close {
+    min-width: 44px;
   }
 
   /* Tables: allow horizontal scroll instead of page overflow */

@@ -188,8 +188,6 @@ submitted = false;
 
     // Front-end validation only.
     // Send the form to your secure backend API here.
-    console.log('Registration form is valid.');
-
     this.successMessage =
       'Your form has been validated successfully. Connect the registration API to submit your application.';
 

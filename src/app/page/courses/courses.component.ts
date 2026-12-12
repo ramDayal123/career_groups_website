@@ -1,6 +1,8 @@
-import { Component, NgModule } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule, NgModel } from '@angular/forms';
+import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
+import { LearningCtaComponent } from '../../shared/learning-cta/learning-cta.component';
 
 interface Course {
   id: number;
@@ -20,7 +22,7 @@ interface Course {
 @Component({
   selector: 'app-courses',
   standalone: true,
-  imports: [CommonModule,FormsModule ],
+  imports: [CommonModule, FormsModule, RouterLink, LearningCtaComponent],
   templateUrl: './courses.component.html',
   styleUrls: ['./courses.component.css']
 })

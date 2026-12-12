@@ -1,6 +1,19 @@
 
 /* Hero */
 
+.btn-primary {
+  background: var(--blog-primary);
+  border-color: var(--blog-primary);
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background: var(--blog-primary-dark);
+  border-color: var(--blog-primary-dark);
+}
+
 .blog-hero {
   position: relative;
   overflow: hidden;

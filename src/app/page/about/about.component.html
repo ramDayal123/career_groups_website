@@ -28,10 +28,10 @@
             </p>
 
             <div class="d-flex flex-wrap gap-3 mt-4">
-              <a href="courses.html" class="btn-primary-custom">
+              <a routerLink="/page/courses" class="btn-primary-custom">
                 Explore our courses <i class="bi bi-arrow-right ms-2"></i>
               </a>
-              <a href="contact.html" class="btn-outline-custom">
+              <a routerLink="/page/contact" class="btn-outline-custom">
                 <i class="bi bi-chat-dots me-2"></i>Talk to us
               </a>
             </div>
@@ -67,7 +67,7 @@
                 </span>
 
                 <h3 class="director-name">
-                  Mr. Sandeep Kumar
+                  Mr. Sandeep Yadav
                 </h3>
 
                 <p class="director-designation">
@@ -244,24 +244,6 @@
       </div>
     </section>
 
-    <!-- CTA -->
-    <section class="about-cta-section">
-      <div class="container">
-        <div class="about-cta-panel reveal">
-          <div class="about-cta-decoration"></div>
-          <div class="about-cta-copy">
-            <span class="section-kicker">TAKE THE NEXT STEP</span>
-            <h2>Your learning journey can start <span>today.</span></h2>
-            <p>Explore our courses and find the next skill you want to develop.</p>
-          </div>
-          <div class="about-cta-actions">
-            <a href="registration.html" class="btn-light-custom">
-              Register now <i class="bi bi-arrow-up-right ms-2"></i>
-            </a>
-            <a href="contact.html" class="about-cta-contact">Have a question? Contact us</a>
-          </div>
-        </div>
-      </div>
-    </section>
+    <app-learning-cta></app-learning-cta>
 
   </main>

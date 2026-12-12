@@ -5,20 +5,20 @@
       <div class="container hero-container">
         <div class="row align-items-center g-5">
           <div class="col-lg-6 reveal">
-            <span class="eyebrow"><span class="eyebrow-dot"></span> YOUR JOURNEY STARTS HERE</span>
-            <h1>Build your future with <span class="gradient-text">digital skills.</span></h1>
-            <p class="hero-description">At <b>Career Groups of Computer Education</b>, we provide practical computer training, expert guidance, and career-oriented courses to help you develop essential digital skills. Whether you prefer online learning or classroom training, our programs are designed to make learning simple, effective, and accessible. Gain hands-on experience, improve your computer knowledge, and take the next step toward a brighter career with confidence.</p>
-            <div class="d-flex flex-wrap gap-3 hero-actions">
+            <span class="eyebrow hero-animate hero-delay-1"><span class="eyebrow-dot"></span> YOUR JOURNEY STARTS HERE</span>
+            <h1 class="hero-animate hero-delay-2">Build your future with <span class="gradient-text">digital skills.</span></h1>
+            <p class="hero-description hero-animate hero-delay-3">At <b>Career Groups of Computer Education</b>, we provide practical computer training, expert guidance, and career-oriented courses to help you develop essential digital skills. Whether you prefer online learning or classroom training, our programs are designed to make learning simple, effective, and accessible. Gain hands-on experience, improve your computer knowledge, and take the next step toward a brighter career with confidence.</p>
+            <div class="d-flex flex-wrap gap-3 hero-actions hero-animate hero-delay-4">
               <a href="courses.html" class="btn-primary-custom">Explore courses <i class="bi bi-arrow-right ms-2"></i></a>
               <a href="contact.html" class="btn-outline-custom"><i class="bi bi-chat-dots me-2"></i>Free counselling</a>
             </div>
-            <div class="hero-trust">
+            <div class="hero-trust hero-animate hero-delay-5">
               <div class="avatar-stack" aria-hidden="true">
                 <span>ST</span><span>AK</span><span>RK</span><b>+</b>
               </div>
               <div><div class="trust-stars">★★★★★</div><p><strong>Learn at your pace</strong><small>Online and offline batches</small></p></div>
             </div>
-            <div class="hero-points">
+            <div class="hero-points hero-animate hero-delay-6">
               <span><i class="bi bi-check-circle-fill"></i> Hands-on practice</span>
               <span><i class="bi bi-check-circle-fill"></i> Flexible batches</span>
               <span><i class="bi bi-check-circle-fill"></i> Expert guidance</span>
@@ -115,7 +115,7 @@
           <article class="course-card reveal reveal-delay"><div class="course-image-wrap"><img src="https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=800&q=85" alt="Creative graphic design work"><span class="course-level">CREATIVE</span><span class="course-icon"><i class="bi bi-palette"></i></span></div><div class="course-body"><div class="course-meta"><span><i class="bi bi-brush"></i> Design</span><span><i class="bi bi-clock"></i> Flexible</span></div><h3>Graphic Design</h3><p>Explore visual communication, design principles, and creative digital tools.</p><a href="courses.html" class="course-link">Explore course <i class="bi bi-arrow-up-right"></i></a></div></article>
           <article class="course-card reveal"><div class="course-image-wrap"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=85" alt="Digital marketing analytics on laptop"><span class="course-level">CAREER SKILL</span><span class="course-icon"><i class="bi bi-megaphone"></i></span></div><div class="course-body"><div class="course-meta"><span><i class="bi bi-globe"></i> Digital</span><span><i class="bi bi-clock"></i> Flexible</span></div><h3>Digital Marketing</h3><p>Understand online promotion, content strategy, and digital campaign basics.</p><a href="courses.html" class="course-link">Explore course <i class="bi bi-arrow-up-right"></i></a></div></article>
         </div>
-        <div class="text-center mt-5"><a href="courses.html" class="btn-primary-custom">View all courses <i class="bi bi-arrow-right ms-2"></i></a></div>
+        <div class="text-center mt-5"><a routerLink="/page/courses" class="btn-primary-custom">View all courses <i class="bi bi-arrow-right ms-2"></i></a></div>
       </div>
     </section>
 
@@ -152,30 +152,40 @@
           <h2>Good learning starts with <span class="gradient-text">good support.</span></h2>
           <p>Sample testimonial layout — replace these examples with genuine student feedback before publishing.</p>
         </div>
-        <div id="testimonialSlider" class="carousel slide testimonial-carousel reveal" data-bs-ride="carousel" data-bs-interval="6000">
+        <div id="testimonialSlider" class="carousel slide carousel-fade testimonial-carousel reveal"
+          data-bs-ride="carousel" data-bs-interval="5000" data-bs-pause="false" data-bs-touch="true" data-bs-keyboard="true">
           <div class="carousel-inner">
             <div class="carousel-item active">
               <article class="testimonial-card">
                 <div class="quote-mark"><i class="bi bi-quote"></i></div>
-                <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
-                <blockquote>“The step-by-step approach made learning computer basics feel much more manageable. I could practise each topic as I learned it.”</blockquote>
-                <div class="student-profile"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" alt=""><div><strong>Priya Sharma</strong><small>Basic Computer Learner</small></div><span class="profile-check"><i class="bi bi-patch-check-fill"></i></span></div>
+                <img class="testimonial-photo" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=320&q=85" alt="Priya Sharma">
+                <div class="testimonial-content">
+                  <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                  <blockquote>“The step-by-step approach made learning computer basics feel much more manageable. I could practise each topic as I learned it.”</blockquote>
+                  <div class="student-profile"><div><strong>Priya Sharma</strong><small>Basic Computer Learner</small></div><span class="profile-check"><i class="bi bi-patch-check-fill"></i></span></div>
+                </div>
               </article>
             </div>
             <div class="carousel-item">
               <article class="testimonial-card">
                 <div class="quote-mark"><i class="bi bi-quote"></i></div>
-                <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
-                <blockquote>“Practising HTML and CSS helped me understand how websites are built. The projects gave me a clear way to apply the concepts.”</blockquote>
-                <div class="student-profile"><img src="https://images.unsplash.com/photo-1500642324-7a5c1c8c2f0a?auto=format&fit=crop&w=120&q=80" alt=""><div><strong>Rahul Verma</strong><small>Web Development Learner</small></div><span class="profile-check"><i class="bi bi-patch-check-fill"></i></span></div>
+                <img class="testimonial-photo" src="https://images.unsplash.com/photo-1500642324-7a5c1c8c2f0a?auto=format&fit=crop&w=320&q=85" alt="Rahul Verma">
+                <div class="testimonial-content">
+                  <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                  <blockquote>“Practising HTML and CSS helped me understand how websites are built. The projects gave me a clear way to apply the concepts.”</blockquote>
+                  <div class="student-profile"><div><strong>Rahul Verma</strong><small>Web Development Learner</small></div><span class="profile-check"><i class="bi bi-patch-check-fill"></i></span></div>
+                </div>
               </article>
             </div>
             <div class="carousel-item">
               <article class="testimonial-card">
                 <div class="quote-mark"><i class="bi bi-quote"></i></div>
-                <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
-                <blockquote>“The flexible learning options helped me plan my study time. I especially liked the practical exercises and clear explanations.”</blockquote>
-                <div class="student-profile"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=120&q=80" alt=""><div><strong>Anjali Singh</strong><small>Office Skills Learner</small></div><span class="profile-check"><i class="bi bi-patch-check-fill"></i></span></div>
+                <img class="testimonial-photo" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=320&q=85" alt="Anjali Singh">
+                <div class="testimonial-content">
+                  <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                  <blockquote>“The flexible learning options helped me plan my study time. I especially liked the practical exercises and clear explanations.”</blockquote>
+                  <div class="student-profile"><div><strong>Anjali Singh</strong><small>Office Skills Learner</small></div><span class="profile-check"><i class="bi bi-patch-check-fill"></i></span></div>
+                </div>
               </article>
             </div>
           </div>
