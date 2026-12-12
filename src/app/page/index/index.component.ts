@@ -1,6 +1,10 @@
-import { Component, ElementRef, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
+
+import { ApiService } from 'src/app/services/api-services';
+
+
 interface Feature {
   icon: string;
   title: string;
@@ -42,18 +46,21 @@ interface BlogPost {
   templateUrl: './index.component.html',
   styleUrls: ['./index.component.css']
 })
-export class IndexComponent {
+export class IndexComponent implements OnInit {
 
   @ViewChild('coursesTrack')
   coursesTrack!: ElementRef<HTMLDivElement>;
 
   menuOpen = false;
   testimonialIndex = 0;
+  testimonialsLoading = true;
+  testimonialError = '';
   showBackToTop = false;
   currentYear = new Date().getFullYear();
 
   private revealObserver?: IntersectionObserver;
   private scrollListener?: () => void;
+  private testimonialTimer?: number;
 
   // FEATURES
   features: Feature[] = [
@@ -177,31 +184,7 @@ export class IndexComponent {
     }
   ];
 
-  // TESTIMONIALS
-  // Replace sample testimonials with genuine student feedback.
-  testimonials: Testimonial[] = [
-    {
-      name: 'Student One',
-      course: 'Basic Computer Course',
-      rating: 5,
-      message:
-        'The course structure helped me understand computer basics step by step.'
-    },
-    {
-      name: 'Student Two',
-      course: 'Computer Applications',
-      rating: 5,
-      message:
-        'Learning computer applications helped me improve my everyday computer skills.'
-    },
-    {
-      name: 'Student Three',
-      course: 'Web Development',
-      rating: 4,
-      message:
-        'I learned the foundations of website development and enjoyed practising new skills.'
-    }
-  ];
+  testimonials: Testimonial[] = [];
 
   // BLOG POSTS
   blogPosts: BlogPost[] = [
@@ -233,6 +216,47 @@ export class IndexComponent {
         'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=80'
     }
   ];
+
+constructor(private apiService: ApiService) {}
+
+  ngOnInit(): void {
+    this.getTestimonials();
+  }
+
+
+   getTestimonials (){
+     this.apiService.get('/testimonials').subscribe({
+      next: (response: any) => {
+        const data = Array.isArray(response)
+          ? response
+          : Array.isArray(response?.data)
+            ? response.data
+            : Array.isArray(response?.testimonials)
+              ? response.testimonials
+              : [];
+
+        this.testimonials = data.map((item: any) => ({
+          name: item.name ?? '',
+          course: item.course ?? '',
+          rating: Number(item.rating) || 0,
+          message: item.message ?? ''
+        }));
+        this.testimonialsLoading = false;
+
+        if (this.testimonials.length > 1) {
+          this.testimonialTimer = window.setInterval(() => {
+            this.nextTestimonial();
+          }, 5000);
+        }
+      },
+      error: (error: unknown) => {
+        console.error('Testimonials API Error:', error);
+        this.testimonialError = 'Unable to load testimonials at this time.';
+        this.testimonialsLoading = false;
+      }
+    });
+   }
+
 
   // CURRENT TESTIMONIAL
   get activeTestimonial(): Testimonial {
@@ -360,6 +384,7 @@ export class IndexComponent {
   // CLEANUP
   ngOnDestroy(): void {
     this.revealObserver?.disconnect();
+    window.clearInterval(this.testimonialTimer);
 
     if (this.scrollListener) {
       window.removeEventListener('scroll', this.scrollListener);

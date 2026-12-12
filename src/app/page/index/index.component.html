@@ -150,53 +150,44 @@
         <div class="section-heading reveal">
           <span class="section-kicker">STUDENT STORIES</span>
           <h2>Good learning starts with <span class="gradient-text">good support.</span></h2>
-          <p>Sample testimonial layout — replace these examples with genuine student feedback before publishing.</p>
+          <p>Read about students’ learning experiences at Career Groups.</p>
         </div>
-        <div id="testimonialSlider" class="carousel slide carousel-fade testimonial-carousel reveal"
-          data-bs-ride="carousel" data-bs-interval="5000" data-bs-pause="false" data-bs-touch="true" data-bs-keyboard="true">
+        <p *ngIf="testimonialsLoading" class="text-center" role="status">Loading testimonials...</p>
+        <p *ngIf="testimonialError" class="text-center" role="alert">{{ testimonialError }}</p>
+        <p *ngIf="!testimonialsLoading && !testimonialError && testimonials.length === 0" class="text-center">
+          No testimonials are available right now.
+        </p>
+        <div *ngIf="testimonials.length > 0" id="testimonialSlider" class="carousel slide carousel-fade testimonial-carousel reveal">
           <div class="carousel-inner">
-            <div class="carousel-item active">
+            <div *ngFor="let testimonial of testimonials; let i = index"
+              class="carousel-item" [class.active]="i === testimonialIndex">
               <article class="testimonial-card">
                 <div class="quote-mark"><i class="bi bi-quote"></i></div>
-                <img class="testimonial-photo" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=320&q=85" alt="Priya Sharma">
-                <div class="testimonial-content">
-                  <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
-                  <blockquote>“The step-by-step approach made learning computer basics feel much more manageable. I could practise each topic as I learned it.”</blockquote>
-                  <div class="student-profile"><div><strong>Priya Sharma</strong><small>Basic Computer Learner</small></div><span class="profile-check"><i class="bi bi-patch-check-fill"></i></span></div>
+                <div class="testimonial-photo" aria-hidden="true">
+                  <i class="bi bi-person-circle"></i>
                 </div>
-              </article>
-            </div>
-            <div class="carousel-item">
-              <article class="testimonial-card">
-                <div class="quote-mark"><i class="bi bi-quote"></i></div>
-                <img class="testimonial-photo" src="https://images.unsplash.com/photo-1500642324-7a5c1c8c2f0a?auto=format&fit=crop&w=320&q=85" alt="Rahul Verma">
                 <div class="testimonial-content">
-                  <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
-                  <blockquote>“Practising HTML and CSS helped me understand how websites are built. The projects gave me a clear way to apply the concepts.”</blockquote>
-                  <div class="student-profile"><div><strong>Rahul Verma</strong><small>Web Development Learner</small></div><span class="profile-check"><i class="bi bi-patch-check-fill"></i></span></div>
-                </div>
-              </article>
-            </div>
-            <div class="carousel-item">
-              <article class="testimonial-card">
-                <div class="quote-mark"><i class="bi bi-quote"></i></div>
-                <img class="testimonial-photo" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=320&q=85" alt="Anjali Singh">
-                <div class="testimonial-content">
-                  <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
-                  <blockquote>“The flexible learning options helped me plan my study time. I especially liked the practical exercises and clear explanations.”</blockquote>
-                  <div class="student-profile"><div><strong>Anjali Singh</strong><small>Office Skills Learner</small></div><span class="profile-check"><i class="bi bi-patch-check-fill"></i></span></div>
+                  <div class="testimonial-stars" [attr.aria-label]="testimonial.rating + ' out of 5 stars'">
+                    <span *ngFor="let star of getStars(testimonial.rating)">★</span>
+                  </div>
+                  <blockquote>“{{ testimonial.message }}”</blockquote>
+                  <div class="student-profile">
+                    <div><strong>{{ testimonial.name }}</strong><small>{{ testimonial.course }}</small></div>
+                    <span class="profile-check"><i class="bi bi-patch-check-fill"></i></span>
+                  </div>
                 </div>
               </article>
             </div>
           </div>
-          <div class="testimonial-controls">
-            <button class="circle-control" type="button" data-bs-target="#testimonialSlider" data-bs-slide="prev" aria-label="Previous testimonial"><i class="bi bi-arrow-left"></i></button>
+          <div *ngIf="testimonials.length > 1" class="testimonial-controls">
+            <button class="circle-control" type="button" (click)="previousTestimonial()" aria-label="Previous testimonial"><i class="bi bi-arrow-left"></i></button>
             <div class="carousel-indicators">
-              <button type="button" data-bs-target="#testimonialSlider" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Testimonial 1"></button>
-              <button type="button" data-bs-target="#testimonialSlider" data-bs-slide-to="1" aria-label="Testimonial 2"></button>
-              <button type="button" data-bs-target="#testimonialSlider" data-bs-slide-to="2" aria-label="Testimonial 3"></button>
+              <button *ngFor="let testimonial of testimonials; let i = index"
+                type="button" (click)="showTestimonial(i)"
+                [class.active]="i === testimonialIndex" [attr.aria-current]="i === testimonialIndex ? 'true' : null"
+                [attr.aria-label]="'Testimonial ' + (i + 1)"></button>
             </div>
-            <button class="circle-control" type="button" data-bs-target="#testimonialSlider" data-bs-slide="next" aria-label="Next testimonial"><i class="bi bi-arrow-right"></i></button>
+            <button class="circle-control" type="button" (click)="nextTestimonial()" aria-label="Next testimonial"><i class="bi bi-arrow-right"></i></button>
           </div>
         </div>
       </div>

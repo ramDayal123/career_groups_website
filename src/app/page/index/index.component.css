@@ -736,9 +736,12 @@
 .testimonial-photo {
   width: 260px;
   height: 260px;
+  display: grid;
+  place-items: center;
   border-radius: 14px;
-  object-fit: cover;
-  object-position: center;
+  color: #6554c8;
+  background: linear-gradient(135deg, #eef0ff, #f8f9ff);
+  font-size: 110px;
   box-shadow: 0 16px 35px rgb(49 87 232 / 12%);
 }
 .testimonial-content {
