@@ -254,6 +254,10 @@
   transition: color 0.2s ease, background 0.2s ease;
 }
 
+.site-navbar .login-link {
+  gap: 7px;
+}
+
 .site-navbar .nav-link:hover,
 .site-navbar .nav-link.active {
   color: #6554c8;
