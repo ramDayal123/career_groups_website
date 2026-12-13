@@ -757,8 +757,8 @@
   margin: 0 0 26px;
   color: #4b5570;
   font-family: var(--font-family);
-  font-size: clamp(20px, 2.2vw, 25px);
-  font-weight: 600;
+  font-size: 19px;
+  /* font-weight: 600; */
   line-height: 1.55;
   text-wrap: pretty;
 }

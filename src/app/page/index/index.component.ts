@@ -186,6 +186,7 @@ export class IndexComponent implements OnInit {
 
   testimonials: Testimonial[] = [];
 
+
   // BLOG POSTS
   blogPosts: BlogPost[] = [
     {
@@ -224,38 +225,35 @@ constructor(private apiService: ApiService) {}
   }
 
 
-   getTestimonials (){
-     this.apiService.get('/testimonials').subscribe({
-      next: (response: any) => {
-        const data = Array.isArray(response)
-          ? response
-          : Array.isArray(response?.data)
-            ? response.data
-            : Array.isArray(response?.testimonials)
-              ? response.testimonials
-              : [];
+getTestimonials(): void {
+  this.apiService.get('/testimonials').subscribe({
+    next: (response: any) => {
+      const data = Array.isArray(response)
+        ? response
+        : Array.isArray(response?.data)
+          ? response.data
+          : Array.isArray(response?.testimonials)
+            ? response.testimonials
+            : [];
 
-        this.testimonials = data.map((item: any) => ({
-          name: item.name ?? '',
-          course: item.course ?? '',
-          rating: Number(item.rating) || 0,
-          message: item.message ?? ''
-        }));
-        this.testimonialsLoading = false;
+      this.testimonials = data.map((item: any) => ({
+        name: item.name || '',
+        course: item.course || '',
+        rating: Number(item.rating) || 0,
+        message: item.message || item.quote || ''
+      }));
 
-        if (this.testimonials.length > 1) {
-          this.testimonialTimer = window.setInterval(() => {
-            this.nextTestimonial();
-          }, 5000);
-        }
-      },
-      error: (error: unknown) => {
-        console.error('Testimonials API Error:', error);
-        this.testimonialError = 'Unable to load testimonials at this time.';
-        this.testimonialsLoading = false;
-      }
-    });
-   }
+      this.testimonialsLoading = false;
+
+    },
+    error: (error: any) => {
+      console.error('Testimonials API Error:', error);
+
+      this.testimonialError = 'Unable to load testimonials at this time.';
+      this.testimonialsLoading = false;
+    }
+  });
+}
 
 
   // CURRENT TESTIMONIAL

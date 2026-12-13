@@ -157,7 +157,7 @@
         <p *ngIf="!testimonialsLoading && !testimonialError && testimonials.length === 0" class="text-center">
           No testimonials are available right now.
         </p>
-        <div *ngIf="testimonials.length > 0" id="testimonialSlider" class="carousel slide carousel-fade testimonial-carousel reveal">
+        <div *ngIf="testimonials.length > 0" id="testimonialSlider" class="carousel slide carousel-fade testimonial-carousel">
           <div class="carousel-inner">
             <div *ngFor="let testimonial of testimonials; let i = index"
               class="carousel-item" [class.active]="i === testimonialIndex">
