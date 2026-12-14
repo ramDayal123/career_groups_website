@@ -693,9 +693,13 @@
 }
 
 .btn-reset {
-  min-height: 45px;
+  min-height: 56px;
   border-radius: 9px;
   font-weight: 600;
+}
+
+.certificate-search-input {
+  min-height: 56px;
 }
 
 .table {

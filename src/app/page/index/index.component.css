@@ -720,7 +720,7 @@
   grid-template-columns: 260px minmax(0, 1fr);
   align-items: center;
   gap: 55px;
-  padding: 48px 70px 48px 55px;
+     padding: 28px 35px 35px 32px;
   border: 1px solid #eef0f6;
   border-radius: 18px;
   background: #fff;
@@ -734,8 +734,9 @@
   font-size: 42px;
 }
 .testimonial-photo {
-  width: 260px;
-  height: 260px;
+  width: 241px;
+  height: 241px;
+  overflow: hidden;
   display: grid;
   place-items: center;
   border-radius: 14px;
@@ -743,6 +744,11 @@
   background: linear-gradient(135deg, #eef0ff, #f8f9ff);
   font-size: 110px;
   box-shadow: 0 16px 35px rgb(49 87 232 / 12%);
+}
+.testimonial-photo img {
+     width: 64%;
+    height: 66%;
+  object-fit: cover;
 }
 .testimonial-content {
   min-width: 0;
@@ -799,30 +805,34 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 35px;
+  gap: 42px;
   margin-top: 32px;
 }
 .testimonial-controls .circle-control {
-  width: 54px;
-  height: 54px;
-  font-size: 18px;
+  /* width: 66px;
+  height: 66px; */
+  border-color: #dce3f2;
+  font-size: 21px;
 }
 .testimonial-controls .carousel-indicators {
   position: static;
-  gap: 5px;
+  gap: 6px;
   margin: 0;
 }
 .testimonial-controls .carousel-indicators [data-bs-target] {
-  width: 7px;
-  height: 7px;
+  width: 18px;
+  height: 6px;
   margin: 0;
-  border: 0;
-  border-radius: 50%;
-  background: #cbd1e2;
+  border: 1px solid #b9b9b9;
+  border-radius: 1px;
+  background: #f7f7f7;
+  opacity: 1;
 }
 .testimonial-controls .carousel-indicators .active {
-  width: 22px;
-  border-radius: 8px;
+  width: 27px;
+  height: 7px;
+  border-color: var(--primary);
+  border-radius: 4px;
   background: var(--primary);
 }
 .cta-section {
@@ -1471,12 +1481,12 @@
     font-size: 12px;
   }
   .testimonial-controls {
-    gap: 18px;
+    gap: 22px;
     margin-top: 24px;
   }
   .testimonial-controls .circle-control {
-    width: 48px;
-    height: 48px;
+    width: 56px;
+    height: 56px;
   }
   .cta-section {
     padding-bottom: 60px;

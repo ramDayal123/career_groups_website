@@ -106,9 +106,9 @@
       <div class="container">
         <div class="section-heading section-heading-row reveal">
           <div><span class="section-kicker">POPULAR PROGRAMS</span><h2>Find your next <span class="gradient-text">skill.</span></h2><p>Explore learning paths for beginners and aspiring professionals.</p></div>
-          <div class="slider-controls"><button class="circle-control" type="button" data-scroll="coursesTrack" data-direction="-1" aria-label="Previous courses"><i class="bi bi-arrow-left"></i></button><button class="circle-control" type="button" data-scroll="coursesTrack" data-direction="1" aria-label="Next courses"><i class="bi bi-arrow-right"></i></button></div>
+          <div class="slider-controls"><button class="circle-control" type="button" (click)="scrollCourses(-1)" aria-label="Previous courses"><i class="bi bi-arrow-left"></i></button><button class="circle-control" type="button" (click)="scrollCourses(1)" aria-label="Next courses"><i class="bi bi-arrow-right"></i></button></div>
         </div>
-        <div class="course-track" id="coursesTrack">
+        <div #coursesTrack class="course-track" id="coursesTrack">
           <article class="course-card reveal"><div class="course-image-wrap"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=85" alt="Computer fundamentals and office learning"><span class="course-level">BEGINNER</span><span class="course-icon"><i class="bi bi-pc-display"></i></span></div><div class="course-body"><div class="course-meta"><span><i class="bi bi-journal-text"></i> Fundamentals</span><span><i class="bi bi-clock"></i> Flexible</span></div><h3>Basic Computer & Office</h3><p>Build confidence with computer basics, documents, spreadsheets, and presentations.</p><a href="courses.html" class="course-link">Explore course <i class="bi bi-arrow-up-right"></i></a></div></article>
           <article class="course-card reveal reveal-delay"><div class="course-image-wrap"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=85" alt="Web developer workspace"><span class="course-level">TECHNICAL</span><span class="course-icon"><i class="bi bi-code-slash"></i></span></div><div class="course-body"><div class="course-meta"><span><i class="bi bi-journal-code"></i> Development</span><span><i class="bi bi-clock"></i> Flexible</span></div><h3>Web Development</h3><p>Learn HTML, CSS, JavaScript, Bootstrap, and responsive website development.</p><a href="courses.html" class="course-link">Explore course <i class="bi bi-arrow-up-right"></i></a></div></article>
           <article class="course-card reveal"><div class="course-image-wrap"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=85" alt="Data charts and analytics"><span class="course-level">PROFESSIONAL</span><span class="course-icon"><i class="bi bi-bar-chart-line"></i></span></div><div class="course-body"><div class="course-meta"><span><i class="bi bi-graph-up"></i> Productivity</span><span><i class="bi bi-clock"></i> Flexible</span></div><h3>Excel & Data Skills</h3><p>Practise spreadsheet formulas, charts, data organisation, and useful reports.</p><a href="courses.html" class="course-link">Explore course <i class="bi bi-arrow-up-right"></i></a></div></article>
@@ -163,17 +163,23 @@
               class="carousel-item" [class.active]="i === testimonialIndex">
               <article class="testimonial-card">
                 <div class="quote-mark"><i class="bi bi-quote"></i></div>
-                <div class="testimonial-photo" aria-hidden="true">
-                  <i class="bi bi-person-circle"></i>
+                <div class="testimonial-photo">
+                  <img
+                    *ngIf="testimonial.image; else testimonialPhotoPlaceholder"
+                    [src]="testimonial.image"
+                    [alt]="testimonial.name + ' testimonial photo'">
+                  <ng-template #testimonialPhotoPlaceholder>
+                    <i class="bi bi-person-circle" aria-hidden="true"></i>
+                  </ng-template>
                 </div>
                 <div class="testimonial-content">
-                  <div class="testimonial-stars" [attr.aria-label]="testimonial.rating + ' out of 5 stars'">
-                    <span *ngFor="let star of getStars(testimonial.rating)">★</span>
-                  </div>
                   <blockquote>“{{ testimonial.message }}”</blockquote>
                   <div class="student-profile">
                     <div><strong>{{ testimonial.name }}</strong><small>{{ testimonial.course }}</small></div>
                     <span class="profile-check"><i class="bi bi-patch-check-fill"></i></span>
+                  </div>
+                  <div class="testimonial-stars" [attr.aria-label]="testimonial.rating + ' out of 5 stars'">
+                    <span *ngFor="let star of getStars(testimonial.rating)">★</span>
                   </div>
                 </div>
               </article>

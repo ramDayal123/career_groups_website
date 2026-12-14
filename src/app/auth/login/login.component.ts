@@ -150,7 +150,9 @@ export class LoginComponent {
           response.message || 'Login successful',
           true
         );
-        window.location.href = 'https://admin.careergroups.in/certificates';
+       localStorage.setItem('adminToken', response.token);
+
+      window.location.href ='https://admin.careergroups.in/dashboard';
         // Add dashboard navigation after secure
         // authentication/session implementation.
 

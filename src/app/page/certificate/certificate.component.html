@@ -109,55 +109,28 @@
     </div>
   </div>
 
-  <!-- SEARCH AND FILTERS -->
+  <!-- CERTIFICATE SEARCH -->
   <section class="content-card mb-4">
     <h2 class="section-title">Find a Certificate</h2>
     <p class="section-description">
-      Search by student name or certificate ID.
+      Search by certificate ID or registration number.
     </p>
 
     <div class="row g-3 align-items-end">
-      <div class="col-12 col-lg-5">
+      <div class="col-6 col-md-10">
         <label for="searchInput" class="form-label">
-          Student Name or Certificate ID
+          Certificate ID or Registration No.
         </label>
         <input
           type="search"
           id="searchInput"
-          class="form-control"
-          placeholder="Search certificates..."
+          class="form-control certificate-search-input"
+          placeholder="Enter certificate ID or registration number..."
           [(ngModel)]="searchText"
           (ngModelChange)="onFilterChange()">
       </div>
 
-      <div class="col-12 col-sm-6 col-lg-3">
-        <label for="courseFilter" class="form-label">Course</label>
-        <select
-          id="courseFilter"
-          class="form-select"
-          [(ngModel)]="selectedCourse"
-          (ngModelChange)="onFilterChange()">
-          <option value="">All Courses</option>
-          <option value="ADCA">ADCA</option>
-          <option value="DCA">DCA</option>
-          <option value="Tally">Tally</option>
-        </select>
-      </div>
-
-      <div class="col-12 col-sm-6 col-lg-2">
-        <label for="statusFilter" class="form-label">Status</label>
-        <select
-          id="statusFilter"
-          class="form-select"
-          [(ngModel)]="selectedStatus"
-          (ngModelChange)="onFilterChange()">
-          <option value="">All Statuses</option>
-          <option value="Verified">Verified</option>
-          <option value="Pending">Pending</option>
-        </select>
-      </div>
-
-      <div class="col-12 col-lg-2 d-grid">
+      <div class="col-4 col-md-2 d-grid">
         <button
           type="button"
           class="btn btn-outline-secondary btn-reset"
@@ -195,7 +168,9 @@
       </div>
     </div>
 
-    <div class="table-responsive">
+    <div
+      *ngIf="hasActiveSearch && filteredCertificates.length > 0"
+      class="table-responsive">
       <table class="table table-hover align-middle">
         <thead>
           <tr>
@@ -263,6 +238,7 @@
             <td>
               <div class="d-flex flex-wrap gap-2">
                 <button
+                  *ngIf="certificate.status === 'Verified'"
                   type="button"
                   class="btn btn-sm btn-outline-primary"
                   (click)="downloadCertificate(certificate)">
@@ -289,14 +265,28 @@
       </table>
     </div>
 
+    <div *ngIf="errorMessage" class="alert alert-danger mt-3" role="alert">
+      {{ errorMessage }}
+    </div>
+
     <!-- EMPTY STATE -->
     <div
-      *ngIf="filteredCertificates.length === 0"
+      *ngIf="!hasActiveSearch"
+      class="empty-state text-center py-5">
+      <i class="bi bi-search fs-2"></i>
+      <h3 class="h6 mt-3">Search to view certificates</h3>
+      <p class="text-secondary">
+        Enter a certificate ID or registration number.
+      </p>
+    </div>
+
+    <div
+      *ngIf="hasActiveSearch && filteredCertificates.length === 0"
       class="empty-state text-center py-5">
       <i class="bi bi-search fs-2"></i>
       <h3 class="h6 mt-3">No certificates found</h3>
       <p class="text-secondary">
-        Try another name, ID, course, or status.
+        Check the certificate ID or registration number and try again.
       </p>
       <button
         type="button"

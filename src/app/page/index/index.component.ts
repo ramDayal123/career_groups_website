@@ -27,6 +27,7 @@ interface Testimonial {
   course: string;
   rating: number;
   message: string;
+  image: string;
 }
 
 interface BlogPost {
@@ -240,7 +241,8 @@ getTestimonials(): void {
         name: item.name || '',
         course: item.course || '',
         rating: Number(item.rating) || 0,
-        message: item.message || item.quote || ''
+        message: item.message || item.quote || '',
+        image: item.image || item.photo || item.avatar || ''
       }));
 
       this.testimonialsLoading = false;

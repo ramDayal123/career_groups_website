@@ -54,8 +54,6 @@ export class CertificateComponent implements OnInit {
   certificates: StudentCertificate[] = [];
 
   searchText = '';
-  selectedCourse = '';
-  selectedStatus = '';
 
   currentPage = 1;
   pageSize = 5;
@@ -249,7 +247,15 @@ export class CertificateComponent implements OnInit {
   // SEARCH AND FILTER
   // ==========================================
 
+  get hasActiveSearch(): boolean {
+    return Boolean(this.searchText.trim());
+  }
+
   get filteredCertificates(): StudentCertificate[] {
+
+    if (!this.hasActiveSearch) {
+      return [];
+    }
 
     const search = this.searchText.trim().toLowerCase();
 
@@ -257,22 +263,10 @@ export class CertificateComponent implements OnInit {
 
       const matchesSearch =
         !search ||
-        (certificate.studentName || '').toLowerCase().includes(search) ||
-        (certificate.email || '').toLowerCase().includes(search) ||
         (certificate.id || '').toLowerCase().includes(search) ||
-        (certificate.serialNo || '').toLowerCase().includes(search) ||
         (certificate.registrationNo || '').toLowerCase().includes(search);
 
-      const matchesCourse =
-        !this.selectedCourse ||
-        (certificate.course || '').toLowerCase() ===
-        this.selectedCourse.toLowerCase();
-
-      const matchesStatus =
-        !this.selectedStatus ||
-        certificate.status === this.selectedStatus;
-
-      return matchesSearch && matchesCourse && matchesStatus;
+      return matchesSearch;
     });
   }
 
@@ -337,8 +331,6 @@ export class CertificateComponent implements OnInit {
   resetFilters(): void {
 
     this.searchText = '';
-    this.selectedCourse = '';
-    this.selectedStatus = '';
     this.currentPage = 1;
   }
 
@@ -367,6 +359,10 @@ export class CertificateComponent implements OnInit {
     try {
       if (!certificate) {
         throw new Error('Certificate information not found.');
+      }
+
+      if (certificate.status !== 'Verified') {
+        throw new Error('Certificate must be verified before it can be downloaded.');
       }
 
       if (!certificate.studentName) {
